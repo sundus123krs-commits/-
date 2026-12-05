@@ -1,0 +1,2618 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>الدورات والشهادات التفاعلية | معًا ننقذ الحياة</title>
+
+    <style>
+        :root {
+            --blue: #075985;
+            --dark: #063b58;
+            --light: #eaf6ff;
+            --green: #15966a;
+            --light-green: #e9f8f1;
+            --red: #dc2626;
+            --background: #f5faff;
+            --border: #dce8f2;
+            --text: #173653;
+            --muted: #718096;
+            --white: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input {
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(1150px, 92%);
+            margin: auto;
+        }
+
+        /* القائمة العلوية */
+
+        header {
+            background: rgba(255,255,255,.97);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: var(--blue);
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            padding: 8px 11px;
+            border-radius: 9px;
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            background: var(--light);
+        }
+
+        nav a.active {
+            background: var(--blue);
+            color: white;
+        }
+
+        nav a.emergency {
+            background: var(--red);
+            color: white;
+        }
+
+        /* الأزرار */
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 10px;
+            background: var(--blue);
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(.95);
+        }
+
+        .btn-green {
+            background: var(--green);
+        }
+
+        .btn-red {
+            background: var(--red);
+        }
+
+        .btn-light {
+            background: var(--light);
+            color: var(--blue);
+            border: 1px solid var(--border);
+        }
+
+        .btn-gray {
+            background: #e8eef4;
+            color: var(--text);
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* المقدمة */
+
+        .hero {
+            margin-top: 28px;
+            padding: clamp(25px, 5vw, 50px);
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            align-items: center;
+            gap: 25px;
+            background: linear-gradient(120deg, white, #e3f4ff);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: 0 8px 25px #07598510;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 5px 13px;
+            background: var(--light-green);
+            color: var(--green);
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(29px, 4vw, 43px);
+            color: var(--dark);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .hero-image {
+            display: grid;
+            place-items: center;
+            min-height: 220px;
+            background: radial-gradient(circle, #d2f3e3, #d9efff);
+            border-radius: 35% 65% 55% 45%;
+            font-size: 115px;
+        }
+
+        /* العناوين */
+
+        section {
+            padding: 32px 0;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            color: var(--dark);
+            font-size: clamp(23px, 3vw, 29px);
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* لوحة التحكم */
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .dashboard-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 5px 18px #07598508;
+        }
+
+        .dashboard-card .icon {
+            font-size: 27px;
+        }
+
+        .dashboard-card span {
+            display: block;
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .dashboard-card strong {
+            display: block;
+            color: var(--blue);
+            font-size: 29px;
+            margin: 4px 0;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #e6eef4;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--green);
+            border-radius: 20px;
+            transition: width .4s;
+        }
+
+        /* بطاقات الدورات */
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .course-card {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 6px 20px #07598509;
+            transition: .2s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px #07598518;
+        }
+
+        .course-cover {
+            min-height: 155px;
+            display: grid;
+            place-items: center;
+            font-size: 76px;
+        }
+
+        .cover-blue {
+            background: linear-gradient(135deg, #d8edff, #eff8ff);
+        }
+
+        .cover-green {
+            background: linear-gradient(135deg, #d5f5e4, #effcf5);
+        }
+
+        .cover-orange {
+            background: linear-gradient(135deg, #ffebd8, #fff7eb);
+        }
+
+        .course-content {
+            padding: 21px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .tags {
+            display: flex;
+            gap: 7px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: var(--light);
+            color: var(--blue);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .course-content h3 {
+            color: var(--blue);
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .course-content p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .course-content .btn {
+            width: 100%;
+        }
+
+        .course-progress {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        /* منطقة التعلم */
+
+        .learning-area {
+            display: none;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: clamp(18px, 4vw, 30px);
+            box-shadow: 0 7px 22px #07598509;
+        }
+
+        .learning-area.visible {
+            display: block;
+        }
+
+        .learning-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 23px;
+        }
+
+        .learning-header h2 {
+            color: var(--blue);
+        }
+
+        .learning-header p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .lesson-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 22px;
+        }
+
+        .lesson-list {
+            display: grid;
+            gap: 9px;
+            align-content: start;
+        }
+
+        .lesson-item {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--text);
+            border-radius: 11px;
+            text-align: right;
+        }
+
+        .lesson-item.active {
+            background: var(--light);
+            border-color: var(--blue);
+        }
+
+        .lesson-item strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .lesson-item span {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .lesson-body h3 {
+            color: var(--blue);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .lesson-description {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* عرض الدرس */
+
+        .lesson-player {
+            background: linear-gradient(140deg, #123d5a, #063b58);
+            color: white;
+            border-radius: 16px;
+            padding: 28px 18px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .player-icon {
+            font-size: 65px;
+            margin-bottom: 8px;
+        }
+
+        .lesson-player h3 {
+            color: white;
+        }
+
+        .lesson-player p {
+            color: #d0e4f0;
+            font-size: 13px;
+        }
+
+        .lesson-player .progress-track {
+            max-width: 400px;
+            height: 7px;
+            margin: 15px auto;
+            background: #41586b;
+        }
+
+        .lesson-player .progress-fill {
+            background: #4ade80;
+        }
+
+        .lesson-points {
+            padding-right: 25px;
+            margin: 18px 0;
+        }
+
+        .lesson-points li {
+            margin-bottom: 10px;
+        }
+
+        .notice {
+            padding: 16px;
+            margin: 15px 0;
+            background: var(--light);
+            border-right: 5px solid var(--blue);
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .warning {
+            background: #fff1f2;
+            color: #991b1b;
+            border-right-color: var(--red);
+        }
+
+        /* اختبار الدرس */
+
+        .quiz-box {
+            margin-top: 24px;
+            padding: 22px;
+            background: #f7fbff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .quiz-box h4 {
+            color: var(--blue);
+            font-size: 18px;
+        }
+
+        .quiz-question {
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 9px;
+        }
+
+        .quiz-option {
+            padding: 12px;
+            text-align: right;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: white;
+            color: var(--text);
+        }
+
+        .quiz-option.selected {
+            background: var(--light);
+            border-color: var(--blue);
+        }
+
+        .quiz-feedback {
+            margin-top: 12px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .success {
+            color: var(--green);
+        }
+
+        .error {
+            color: var(--red);
+        }
+
+        /* الاختبار النهائي */
+
+        .exam-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            padding: clamp(20px, 4vw, 30px);
+            box-shadow: 0 7px 20px #07598509;
+        }
+
+        .exam-question {
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .exam-question h4 {
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .exam-option {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            padding: 9px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .exam-option:hover {
+            background: var(--light);
+        }
+
+        .exam-option input {
+            accent-color: var(--blue);
+        }
+
+        .exam-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .exam-result {
+            margin-top: 18px;
+        }
+
+        .certificate-name-input {
+            width: 100%;
+            max-width: 450px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            margin: 12px 0;
+        }
+
+        /* الشهادة */
+
+        .certificate-area {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .certificate-area.visible {
+            display: block;
+        }
+
+        .certificate {
+            background: white;
+            border: 10px double #c49b40;
+            padding: clamp(25px, 5vw, 45px);
+            min-height: 410px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .certificate-brand {
+            font-size: 20px;
+            color: var(--blue);
+            font-weight: bold;
+        }
+
+        .certificate h2 {
+            color: #a07826;
+            font-size: clamp(27px, 4vw, 40px);
+            margin: 23px 0;
+        }
+
+        .certificate p {
+            margin: 12px 0;
+        }
+
+        .certificate-name {
+            display: inline-block;
+            min-width: 55%;
+            padding: 8px 15px;
+            border-bottom: 1px solid #c49b40;
+            color: var(--blue);
+            font-size: clamp(22px, 4vw, 32px);
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .certificate-course {
+            color: var(--dark);
+            font-size: 23px;
+            margin-top: 13px;
+        }
+
+        .certificate-footer {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .certificate-footer div {
+            min-width: 150px;
+            border-top: 1px solid #c49b40;
+            padding: 10px;
+        }
+
+        .certificate-footer span {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .certificate-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 17px;
+        }
+
+        /* الفوتر */
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px 12px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            color: #cbdfea;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        footer a {
+            color: #cdeeff;
+        }
+
+        /* الهاتف */
+
+        @media(max-width: 850px) {
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                min-height: 170px;
+            }
+
+            .lesson-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .lesson-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 650px) {
+
+            .navbar {
+                justify-content: center;
+                padding: 12px 0;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 4px;
+            }
+
+            nav a {
+                font-size: 10px;
+                padding: 7px;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lesson-list {
+                grid-template-columns: 1fr;
+            }
+
+            .certificate {
+                border-width: 6px;
+            }
+
+            .certificate-name {
+                min-width: 85%;
+            }
+        }
+
+        /* طباعة الشهادة فقط */
+
+        @media print {
+
+            body * {
+                visibility: hidden !important;
+            }
+
+            #certificateArea,
+            #certificateArea * {
+                visibility: visible !important;
+            }
+
+            #certificateArea {
+                display: block !important;
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                margin: 0;
+            }
+
+            .certificate {
+                min-height: 95vh;
+                border: 8px double #c49b40;
+            }
+
+            .certificate-actions,
+            .certificate-area > h3 {
+                display: none !important;
+            }
+
+            @page {
+                size: landscape;
+                margin: 10mm;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- شريط التنقل -->
+
+    <header>
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                ❤️ معًا ننقذ الحياة
+            </a>
+
+            <nav>
+
+                <a href="index.html">🏠 الرئيسية</a>
+
+                <a href="emergency.html" class="emergency">
+                    🚨 الطوارئ
+                </a>
+
+                <a href="courses.html" class="active">
+                    🎓 الدورات
+                </a>
+
+                <a href="cases.html">📚 دليل الحالات</a>
+
+                <a href="centers.html">🗺️ المراكز</a>
+
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <!-- مقدمة الصفحة -->
+
+        <section>
+
+            <div class="hero">
+
+                <div>
+
+                    <span class="eyebrow">
+                        🎓 تعلّم • اختبر • احصل على شهادة إتمام
+                    </span>
+
+                    <h1>
+                        الدورات والشهادات<br>
+                        <span style="color:var(--green)">
+                            التفاعلية
+                        </span>
+                    </h1>
+
+                    <p>
+                        اكتسب المعرفة الأساسية في الإسعافات الأولية من خلال
+                        دروس تعليمية واختبارات تفاعلية. تابع تقدمك وأكمل
+                        المسارات التعليمية للحصول على شهادة إتمام تجريبية.
+                    </p>
+
+                    <a href="#courses" class="btn">
+                        استكشف الدورات ←
+                    </a>
+
+                </div>
+
+                <div class="hero-image">
+                    🎓
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- لوحة التحكم -->
+
+        <section id="dashboard">
+
+            <div class="section-heading">
+                <div>
+                    <h2>📊 لوحة التحكم</h2>
+                    <p>تابع إنجازاتك التعليمية وتقدمك في الدورات.</p>
+                </div>
+            </div>
+
+            <div class="dashboard">
+
+                <div class="dashboard-card">
+
+                    <div class="icon">📚</div>
+
+                    <span>الدروس المكتملة</span>
+
+                    <strong id="completedLessons">0 / 6</strong>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="overallProgress"></div>
+                    </div>
+
+                    <span id="progressText">0% من الدروس مكتملة</span>
+
+                </div>
+
+                <div class="dashboard-card">
+
+                    <div class="icon">🎓</div>
+
+                    <span>الدورات التي بدأت بها</span>
+
+                    <strong id="startedCourses">0 / 3</strong>
+
+                    <span>استمر في التعلّم لتحقيق أهدافك.</span>
+
+                </div>
+
+                <div class="dashboard-card">
+
+                    <div class="icon">🏆</div>
+
+                    <span>حالة الشهادة</span>
+
+                    <strong id="certificateStatus" style="font-size:21px;">
+                        لم تحصل عليها بعد
+                    </strong>
+
+                    <span id="certificateDescription">
+                        أكمل الدروس واجتز الاختبار النهائي.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- الدورات -->
+
+        <section id="courses">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>📚 مسارات التعلّم</h2>
+                    <p>اختر الدورة التي تناسب اهتماماتك.</p>
+                </div>
+
+            </div>
+
+            <div class="course-grid">
+
+                <!-- دورة الأطفال -->
+
+                <article class="course-card">
+
+                    <div class="course-cover cover-blue">
+                        👶
+                    </div>
+
+                    <div class="course-content">
+
+                        <div class="tags">
+                            <span class="tag">مبتدئ</span>
+                            <span class="tag">درسان</span>
+                            <span class="tag">أطفال</span>
+                        </div>
+
+                        <h3>إسعافات الأطفال</h3>
+
+                        <p>
+                            تعرّف على مبادئ السلامة والاستجابة للحالات
+                            الشائعة عند الأطفال والرضع.
+                        </p>
+
+                        <button class="btn" onclick="openCourse('children')">
+                            ابدأ الدورة ←
+                        </button>
+
+                        <div class="course-progress" id="childrenProgress">
+                            التقدم: 0 من 2 درس
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- دورة الحوادث -->
+
+                <article class="course-card">
+
+                    <div class="course-cover cover-green">
+                        🚑
+                    </div>
+
+                    <div class="course-content">
+
+                        <div class="tags">
+                            <span class="tag">مبتدئ</span>
+                            <span class="tag">درسان</span>
+                            <span class="tag">حوادث</span>
+                        </div>
+
+                        <h3>إسعافات الحوادث</h3>
+
+                        <p>
+                            تعلم كيفية تأمين موقع الحادث والاستجابة الأولية
+                            للإصابات إلى حين وصول المختصين.
+                        </p>
+
+                        <button class="btn" onclick="openCourse('accidents')">
+                            ابدأ الدورة ←
+                        </button>
+
+                        <div class="course-progress" id="accidentsProgress">
+                            التقدم: 0 من 2 درس
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- دورة المنزل -->
+
+                <article class="course-card">
+
+                    <div class="course-cover cover-orange">
+                        🏠
+                    </div>
+
+                    <div class="course-content">
+
+                        <div class="tags">
+                            <span class="tag">مبتدئ</span>
+                            <span class="tag">درسان</span>
+                            <span class="tag">المنزل</span>
+                        </div>
+
+                        <h3>الإسعافات المنزلية</h3>
+
+                        <p>
+                            استعد للتعامل مع الطوارئ المنزلية الشائعة
+                            وتعرّف على حقيبة الإسعافات الأولية.
+                        </p>
+
+                        <button class="btn" onclick="openCourse('home')">
+                            ابدأ الدورة ←
+                        </button>
+
+                        <div class="course-progress" id="homeProgress">
+                            التقدم: 0 من 2 درس
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- منطقة الدروس التفاعلية -->
+
+        <section id="learningSection">
+
+            <div class="learning-area" id="learningArea">
+
+                <div class="learning-header">
+
+                    <div>
+                        <h2 id="currentCourseTitle">عنوان الدورة</h2>
+                        <p id="currentCourseDescription"></p>
+                    </div>
+
+                    <button class="btn btn-light" onclick="closeCourse()">
+                        إغلاق الدورة ✕
+                    </button>
+
+                </div>
+
+                <div class="lesson-layout">
+
+                    <!-- قائمة الدروس -->
+
+                    <aside>
+
+                        <h3 style="color:var(--blue);margin-bottom:12px;">
+                            📖 دروس الدورة
+                        </h3>
+
+                        <div class="lesson-list" id="lessonList"></div>
+
+                    </aside>
+
+
+                    <!-- محتوى الدرس -->
+
+                    <div class="lesson-body">
+
+                        <h3 id="lessonTitle">عنوان الدرس</h3>
+
+                        <p class="lesson-description" id="lessonDescription"></p>
+
+                        <div class="lesson-player">
+
+                            <div class="player-icon" id="playerIcon">
+                                ▶️
+                            </div>
+
+                            <h3 id="playerTitle">
+                                الدرس التعليمي
+                            </h3>
+
+                            <p id="playerDescription">
+                                اضغط على بدء الدرس لعرض المعلومات التعليمية.
+                            </p>
+
+                            <div class="progress-track">
+                                <div class="progress-fill" id="playerProgress"></div>
+                            </div>
+
+                            <button
+                                class="btn btn-green"
+                                id="startLessonButton"
+                                onclick="startLesson()">
+
+                                ▶ بدء الدرس
+
+                            </button>
+
+                        </div>
+
+
+                        <h3 style="font-size:18px;">
+                            أهم المعلومات في هذا الدرس
+                        </h3>
+
+                        <ol class="lesson-points" id="lessonPoints"></ol>
+
+
+                        <div class="notice">
+                            <strong>💡 تذكّر:</strong>
+                            المعلومات التعليمية لا تغني عن التدريب العملي
+                            مع مدرب مؤهل.
+                        </div>
+
+
+                        <!-- اختبار الدرس -->
+
+                        <div class="quiz-box">
+
+                            <h4>📝 اختبار سريع</h4>
+
+                            <p class="quiz-question" id="quizQuestion"></p>
+
+                            <div class="quiz-options" id="quizOptions"></div>
+
+                            <div
+                                class="quiz-feedback"
+                                id="quizFeedback"
+                                aria-live="polite">
+                            </div>
+
+                            <button
+                                class="btn"
+                                id="checkAnswerButton"
+                                onclick="checkAnswer()"
+                                style="margin-top:16px;">
+
+                                تحقق من الإجابة
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="notice hidden" id="completedNotice">
+                            ✅ أحسنت! أكملت هذا الدرس بنجاح.
+                        </div>
+
+                        <button
+                            class="btn btn-green hidden"
+                            id="nextLessonButton"
+                            onclick="nextLesson()"
+                            style="margin-top:15px;">
+
+                            الدرس التالي ←
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- الاختبار النهائي -->
+
+        <section id="finalExam">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>🏆 الاختبار النهائي</h2>
+                    <p>
+                        أكمل الدروس الستة أولًا، ثم اختبر معلوماتك للحصول
+                        على شهادة الإتمام التجريبية.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="notice" id="examNotice">
+                أكمل جميع الدروس قبل فتح الاختبار النهائي.
+            </div>
+
+            <div class="exam-card" id="examCard">
+
+                <div id="examQuestions"></div>
+
+                <div class="exam-actions">
+
+                    <button
+                        class="btn"
+                        id="submitExamButton"
+                        onclick="submitExam()"
+                        disabled>
+
+                        تصحيح الاختبار
+
+                    </button>
+
+                    <button
+                        class="btn btn-light"
+                        onclick="resetExam()">
+
+                        إعادة الاختبار
+
+                    </button>
+
+                </div>
+
+                <div id="examResult" class="exam-result"></div>
+
+                <!-- إدخال الاسم بعد النجاح -->
+
+                <div id="certificateForm" class="hidden">
+
+                    <h3 style="color:var(--green);margin-top:20px;">
+                        🎉 مبروك! اجتزت الاختبار.
+                    </h3>
+
+                    <p>
+                        أدخل اسمك كما تريد أن يظهر في الشهادة.
+                    </p>
+
+                    <input
+                        type="text"
+                        id="learnerName"
+                        class="certificate-name-input"
+                        placeholder="اكتب الاسم الكامل"
+                        maxlength="60">
+
+                    <br>
+
+                    <button
+                        class="btn btn-green"
+                        onclick="issueCertificate()">
+
+                        إصدار الشهادة
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- الشهادة -->
+
+        <section id="certificateSection">
+
+            <div class="certificate-area" id="certificateArea">
+
+                <h2 style="color:var(--blue);margin-bottom:16px;">
+                    🎓 شهادة إتمامك
+                </h2>
+
+                <div class="certificate" id="certificate">
+
+                    <div class="certificate-brand">
+                        ❤️ معًا ننقذ الحياة
+                    </div>
+
+                    <h2>شهادة إتمام تعليمية</h2>
+
+                    <p>تشهد منصة معًا ننقذ الحياة بأن المتعلم</p>
+
+                    <div class="certificate-name" id="certificateName">
+                        اسم المتعلم
+                    </div>
+
+                    <p>
+                        قد أتم المسارات التعليمية واجتاز الاختبار النهائي
+                        بنجاح في مجال:
+                    </p>
+
+                    <h3 class="certificate-course">
+                        أساسيات الإسعافات الأولية
+                    </h3>
+
+                    <p>
+                        بنسبة نجاح:
+                        <strong id="certificateScore">80%</strong>
+                    </p>
+
+                    <div class="certificate-footer">
+
+                        <div>
+                            <strong>تاريخ الإتمام</strong>
+                            <span id="certificateDate"></span>
+                        </div>
+
+                        <div>
+                            <strong>رقم الشهادة</strong>
+                            <span id="certificateNumber"></span>
+                        </div>
+
+                    </div>
+
+                    <p style="font-size:11px;color:var(--muted);margin-top:25px;">
+                        شهادة إتمام تعليمية تجريبية، وليست اعتمادًا مهنيًا
+                        أو شهادة تدريب معتمدة.
+                    </p>
+
+                </div>
+
+
+                <div class="certificate-actions">
+
+                    <button class="btn btn-green" onclick="printCertificate()">
+                        🖨️ طباعة / حفظ PDF
+                    </button>
+
+                    <button class="btn" onclick="downloadCertificate()">
+                        ⬇️ تحميل الشهادة
+                    </button>
+
+                    <button class="btn btn-light" onclick="shareCertificate()">
+                        🔗 مشاركة الشهادة
+                    </button>
+
+                    <button class="btn btn-light" onclick="shareLinkedIn()">
+                        LinkedIn
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- التذييل -->
+
+    <footer>
+
+        <h3>❤️ معًا ننقذ الحياة</h3>
+
+        <p>معرفة • تدريب • إنقاذ</p>
+
+        <p>
+            التعليم الإلكتروني لا يغني عن التدريب الإسعافي العملي المعتمد.
+        </p>
+
+        <p style="margin-top:15px;">
+
+            <a href="index.html">الرئيسية</a> |
+
+            <a href="emergency.html">الطوارئ</a> |
+
+            <a href="cases.html">دليل الحالات</a> |
+
+            <a href="centers.html">مراكز الطوارئ</a>
+
+        </p>
+
+        <p>© <span id="year"></span> جميع الحقوق محفوظة</p>
+
+    </footer>
+
+
+    <script>
+
+        /* =====================================
+           بيانات الدورات والدروس
+        ===================================== */
+
+        const courses = {
+
+            children: {
+                title: "إسعافات الأطفال",
+                description: "مبادئ السلامة والاستجابة للحالات الطارئة لدى الأطفال.",
+                lessons: [
+
+                    {
+                        title: "السلامة وطلب المساعدة",
+                        icon: "🛡️",
+                        description: "تعرّف على الخطوة الأولى قبل تقديم أي مساعدة للطفل.",
+                        points: [
+                            "تأكد من خلو المكان من الأخطار قبل الاقتراب.",
+                            "لاحظ حالة الطفل واستجابته وتنفسه.",
+                            "اطلب المساعدة من شخص بالغ مؤهل عند الحاجة.",
+                            "اتصل بالطوارئ عند وجود حالة خطيرة."
+                        ],
+                        question: "ما أول خطوة قبل تقديم الإسعافات الأولية؟",
+                        options: [
+                            "تحريك الطفل فورًا",
+                            "التأكد من سلامة المكان",
+                            "إعطاء الطفل الطعام"
+                        ],
+                        answer: 1
+                    },
+
+                    {
+                        title: "الإصابات والحروق لدى الأطفال",
+                        icon: "🔥",
+                        description: "تعرف على مبادئ التعامل الأولي مع الحروق والإصابات.",
+                        points: [
+                            "أبعد الطفل عن مصدر الخطر إذا كان ذلك آمنًا.",
+                            "برّد الحرق بماء جارٍ بارد أو فاتر لمدة 20 دقيقة.",
+                            "لا تستخدم معجون الأسنان أو الثلج مباشرة على الحرق.",
+                            "اطلب الرعاية الطبية عند وجود حروق كبيرة أو عميقة."
+                        ],
+                        question: "ما التصرف المناسب عند حدوث حرق حراري؟",
+                        options: [
+                            "وضع معجون الأسنان",
+                            "وضع الثلج مباشرة",
+                            "تبريد الحرق بالماء الجاري"
+                        ],
+                        answer: 2
+                    }
+
+                ]
+            },
+
+            accidents: {
+                title: "إسعافات الحوادث",
+                description: "تعلم كيفية الاستجابة للحوادث بطريقة آمنة.",
+                lessons: [
+
+                    {
+                        title: "تأمين موقع الحادث",
+                        icon: "🚧",
+                        description: "تعلم أهمية حماية نفسك والمصابين قبل التدخل.",
+                        points: [
+                            "تأكد من عدم وجود حركة مرور أو أخطار كهربائية.",
+                            "لا تدخل إلى منطقة غير آمنة.",
+                            "اطلب خدمات الطوارئ وحدد موقع الحادث بوضوح.",
+                            "لا تحرك المصاب عند الاشتباه بإصابة العمود الفقري إلا لتجنب خطر مباشر."
+                        ],
+                        question: "ماذا تفعل قبل الاقتراب من موقع حادث؟",
+                        options: [
+                            "تتأكد من سلامة المكان",
+                            "تحرك جميع المصابين",
+                            "تدخل الموقع دون تقييم"
+                        ],
+                        answer: 0
+                    },
+
+                    {
+                        title: "التعامل مع الجروح والنزيف",
+                        icon: "🩸",
+                        description: "تعرف على المبادئ الأولية للتعامل مع النزيف الخارجي.",
+                        points: [
+                            "تأكد من سلامتك واستخدم قفازات إن توفرت.",
+                            "اضغط مباشرة على الجرح باستخدام ضمادة نظيفة.",
+                            "اطلب المساعدة الطبية العاجلة عند النزيف الشديد.",
+                            "لا تنزع الأجسام المغروسة بعمق في الجروح."
+                        ],
+                        question: "ما الإجراء الأولي المناسب للنزيف الخارجي؟",
+                        options: [
+                            "وضع التراب على الجرح",
+                            "الضغط المباشر بضمادة نظيفة",
+                            "إزالة الجسم المغروس بالقوة"
+                        ],
+                        answer: 1
+                    }
+
+                ]
+            },
+
+            home: {
+                title: "الإسعافات المنزلية",
+                description: "تعلم مبادئ الاستعداد للطوارئ المنزلية الشائعة.",
+                lessons: [
+
+                    {
+                        title: "حقيبة الإسعافات الأولية",
+                        icon: "🧰",
+                        description: "تعرف على المستلزمات الأساسية لحقيبة الإسعافات.",
+                        points: [
+                            "احتفظ بالشاش والضمادات واللاصق الطبي.",
+                            "أضف قفازات للاستعمال مرة واحدة.",
+                            "افحص صلاحية المستلزمات بصورة دورية.",
+                            "احفظ الحقيبة بعيدًا عن متناول الأطفال."
+                        ],
+                        question: "لماذا يجب فحص حقيبة الإسعافات بصورة دورية؟",
+                        options: [
+                            "للتأكد من صلاحية المستلزمات",
+                            "لتغيير لون الحقيبة",
+                            "لإزالة جميع الضمادات"
+                        ],
+                        answer: 0
+                    },
+
+                    {
+                        title: "الاستعداد للطوارئ المنزلية",
+                        icon: "🏠",
+                        description: "تعلم كيف تجعل منزلك أكثر استعدادًا للحالات الطارئة.",
+                        points: [
+                            "احفظ أرقام الطوارئ المحلية في مكان واضح.",
+                            "تعرف على موقع حقيبة الإسعافات.",
+                            "تعرف على كيفية وصف موقع المنزل للمستجيبين.",
+                            "اطلب المساعدة الطبية عند وجود أعراض خطيرة."
+                        ],
+                        question: "ما فائدة الاحتفاظ بأرقام الطوارئ؟",
+                        options: [
+                            "تأخير طلب المساعدة",
+                            "الوصول السريع إلى خدمات الطوارئ",
+                            "الاستغناء عن الإسعافات"
+                        ],
+                        answer: 1
+                    }
+
+                ]
+            }
+
+        };
+
+
+        /* إضافة معرف لكل درس */
+
+        const allLessons = [];
+
+        Object.keys(courses).forEach(key => {
+
+            courses[key].lessons.forEach((lesson, index) => {
+
+                lesson.id = key + "-" + index;
+                lesson.courseKey = key;
+                lesson.index = index;
+
+                allLessons.push(lesson);
+
+            });
+
+        });
+
+
+        /* =====================================
+           حفظ تقدم المستخدم
+        ===================================== */
+
+        function loadState() {
+
+            try {
+
+                const saved = JSON.parse(
+                    localStorage.getItem("firstAidLearning")
+                );
+
+                return saved && typeof saved === "object"
+                    ? saved
+                    : {};
+
+            } catch (error) {
+
+                return {};
+
+            }
+
+        }
+
+        let state = loadState();
+
+        if (!Array.isArray(state.completedLessons)) {
+            state.completedLessons = [];
+        }
+
+        if (!Array.isArray(state.startedCourses)) {
+            state.startedCourses = [];
+        }
+
+        function saveState() {
+
+            try {
+
+                localStorage.setItem(
+                    "firstAidLearning",
+                    JSON.stringify(state)
+                );
+
+            } catch (error) {
+
+                // قد لا يكون التخزين متاحًا في بعض المتصفحات.
+
+            }
+
+            updateDashboard();
+
+        }
+
+
+        /* =====================================
+           لوحة التحكم
+        ===================================== */
+
+        function updateDashboard() {
+
+            const completed = allLessons.filter(lesson =>
+                state.completedLessons.includes(lesson.id)
+            ).length;
+
+            const total = allLessons.length;
+
+            const percent = Math.round((completed / total) * 100);
+
+            document.getElementById("completedLessons").textContent =
+                completed + " / " + total;
+
+            document.getElementById("overallProgress").style.width =
+                percent + "%";
+
+            document.getElementById("progressText").textContent =
+                percent + "% من الدروس مكتملة";
+
+            document.getElementById("startedCourses").textContent =
+                state.startedCourses.length + " / 3";
+
+
+            const mapping = {
+                children: "childrenProgress",
+                accidents: "accidentsProgress",
+                home: "homeProgress"
+            };
+
+            Object.keys(mapping).forEach(key => {
+
+                const done = courses[key].lessons.filter(lesson =>
+                    state.completedLessons.includes(lesson.id)
+                ).length;
+
+                document.getElementById(mapping[key]).textContent =
+                    "التقدم: " + done + " من 2 درس";
+
+            });
+
+
+            const completedAll = completed === total;
+
+            document.getElementById("submitExamButton").disabled =
+                !completedAll;
+
+            document.getElementById("examNotice").textContent =
+                completedAll
+                ? "✅ أحسنت! أكملت جميع الدروس. يمكنك الآن بدء الاختبار النهائي."
+                : "أكمل جميع الدروس أولًا. الدروس المكتملة حاليًا: " +
+                  completed + " من " + total + ".";
+
+
+            if (state.certificate) {
+
+                document.getElementById("certificateStatus").textContent =
+                    "تم إصدارها ✓";
+
+                document.getElementById("certificateDescription").textContent =
+                    "شهادتك متاحة للطباعة والمشاركة.";
+
+                showCertificate();
+
+            } else {
+
+                document.getElementById("certificateStatus").textContent =
+                    "غير مكتسبة";
+
+                document.getElementById("certificateDescription").textContent =
+                    "أكمل الدروس واجتز الاختبار النهائي.";
+
+            }
+
+        }
+
+
+        /* =====================================
+           فتح الدورة
+        ===================================== */
+
+        let currentCourse = null;
+        let currentLessonIndex = 0;
+        let lessonStarted = false;
+        let selectedAnswer = null;
+
+        function openCourse(key) {
+
+            currentCourse = key;
+            currentLessonIndex = 0;
+
+            if (!state.startedCourses.includes(key)) {
+                state.startedCourses.push(key);
+            }
+
+            saveState();
+
+            renderLesson();
+
+            const area = document.getElementById("learningArea");
+            area.classList.add("visible");
+
+            document.getElementById("learningSection").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+
+        function closeCourse() {
+
+            document.getElementById("learningArea").classList.remove("visible");
+
+            document.getElementById("courses").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+
+        /* =====================================
+           عرض قائمة الدروس
+        ===================================== */
+
+        function renderLessonList() {
+
+            const course = courses[currentCourse];
+            const list = document.getElementById("lessonList");
+
+            list.innerHTML = "";
+
+            document.getElementById("currentCourseTitle").textContent =
+                course.title;
+
+            document.getElementById("currentCourseDescription").textContent =
+                course.description;
+
+
+            course.lessons.forEach((lesson, index) => {
+
+                const completed =
+                    state.completedLessons.includes(lesson.id);
+
+                const button = document.createElement("button");
+
+                button.type = "button";
+
+                button.className =
+                    "lesson-item" +
+                    (index === currentLessonIndex ? " active" : "");
+
+                const title = document.createElement("strong");
+
+                title.textContent =
+                    (completed ? "✅ " : "") +
+                    (index + 1) + ". " + lesson.title;
+
+                const subtitle = document.createElement("span");
+
+                subtitle.textContent =
+                    completed ? "درس مكتمل" : "درس تعليمي";
+
+                button.append(title, subtitle);
+
+                button.addEventListener("click", () => {
+
+                    currentLessonIndex = index;
+                    renderLesson();
+
+                });
+
+                list.appendChild(button);
+
+            });
+
+        }
+
+
+        /* =====================================
+           عرض محتوى الدرس
+        ===================================== */
+
+        function renderLesson() {
+
+            const lesson =
+                courses[currentCourse].lessons[currentLessonIndex];
+
+            lessonStarted = false;
+            selectedAnswer = null;
+
+            document.getElementById("lessonTitle").textContent =
+                lesson.title;
+
+            document.getElementById("lessonDescription").textContent =
+                lesson.description;
+
+            document.getElementById("playerIcon").textContent =
+                lesson.icon;
+
+            document.getElementById("playerTitle").textContent =
+                lesson.title;
+
+            document.getElementById("playerDescription").textContent =
+                "اضغط على بدء الدرس لقراءة المعلومات التعليمية.";
+
+            document.getElementById("playerProgress").style.width =
+                "0%";
+
+            const points = document.getElementById("lessonPoints");
+
+            points.innerHTML = "";
+
+            lesson.points.forEach(text => {
+
+                const li = document.createElement("li");
+                li.textContent = text;
+                points.appendChild(li);
+
+            });
+
+
+            document.getElementById("quizQuestion").textContent =
+                lesson.question;
+
+            const options = document.getElementById("quizOptions");
+
+            options.innerHTML = "";
+
+            lesson.options.forEach((text, index) => {
+
+                const button = document.createElement("button");
+
+                button.type = "button";
+                button.className = "quiz-option";
+                button.textContent = text;
+
+                button.addEventListener("click", () => {
+
+                    selectedAnswer = index;
+
+                    [...options.children].forEach(item =>
+                        item.classList.remove("selected")
+                    );
+
+                    button.classList.add("selected");
+
+                });
+
+                options.appendChild(button);
+
+            });
+
+
+            const completed =
+                state.completedLessons.includes(lesson.id);
+
+            const feedback = document.getElementById("quizFeedback");
+
+            feedback.textContent = "";
+            feedback.className = "quiz-feedback";
+
+            document.getElementById("checkAnswerButton").disabled =
+                completed;
+
+            document.getElementById("completedNotice").classList.toggle(
+                "hidden", !completed
+            );
+
+            document.getElementById("nextLessonButton").classList.toggle(
+                "hidden", !completed
+            );
+
+            if (completed) {
+
+                feedback.textContent =
+                    "تم إكمال هذا الدرس سابقًا بنجاح.";
+
+                feedback.classList.add("success");
+
+            }
+
+            document.getElementById("startLessonButton").disabled = false;
+            document.getElementById("startLessonButton").textContent =
+                "▶ بدء الدرس";
+
+            renderLessonList();
+
+        }
+
+
+        /* =====================================
+           بدء الدرس
+        ===================================== */
+
+        function startLesson() {
+
+            lessonStarted = true;
+
+            document.getElementById("playerDescription").textContent =
+                "تم فتح الدرس. اقرأ النقاط التعليمية ثم أجب عن الاختبار.";
+
+            document.getElementById("playerProgress").style.width =
+                "100%";
+
+            const button =
+                document.getElementById("startLessonButton");
+
+            button.textContent = "✓ تم عرض الدرس";
+            button.disabled = true;
+
+        }
+
+
+        /* =====================================
+           تصحيح اختبار الدرس
+        ===================================== */
+
+        function checkAnswer() {
+
+            if (!lessonStarted) {
+
+                showFeedback(
+                    "ابدأ الدرس أولًا ثم أجب عن السؤال.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+            if (selectedAnswer === null) {
+
+                showFeedback(
+                    "اختر إجابة قبل الضغط على تحقق.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+            const lesson =
+                courses[currentCourse].lessons[currentLessonIndex];
+
+            if (selectedAnswer === lesson.answer) {
+
+                if (!state.completedLessons.includes(lesson.id)) {
+                    state.completedLessons.push(lesson.id);
+                }
+
+                saveState();
+
+                showFeedback(
+                    "إجابة صحيحة! أحسنت، تم تسجيل إكمال الدرس.",
+                    "success"
+                );
+
+                document.getElementById("checkAnswerButton").disabled =
+                    true;
+
+                document.getElementById("completedNotice")
+                    .classList.remove("hidden");
+
+                document.getElementById("nextLessonButton")
+                    .classList.remove("hidden");
+
+                renderLessonList();
+
+            } else {
+
+                showFeedback(
+                    "الإجابة غير صحيحة. راجع المعلومات وحاول مرة أخرى.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        function showFeedback(text, type) {
+
+            const feedback =
+                document.getElementById("quizFeedback");
+
+            feedback.textContent = text;
+            feedback.className = "quiz-feedback " + type;
+
+        }
+
+
+        /* =====================================
+           الانتقال إلى الدرس التالي
+        ===================================== */
+
+        function nextLesson() {
+
+            const course = courses[currentCourse];
+
+            if (currentLessonIndex < course.lessons.length - 1) {
+
+                currentLessonIndex++;
+                renderLesson();
+
+            } else {
+
+                alert(
+                    "أكملت دروس هذه الدورة. يمكنك الانتقال إلى دورة أخرى."
+                );
+
+                closeCourse();
+
+            }
+
+        }
+
+
+        /* =====================================
+           بيانات الاختبار النهائي
+        ===================================== */
+
+        const finalQuestions = [
+
+            {
+                question: "ما الخطوة الأولى قبل تقديم الإسعافات الأولية؟",
+                options: [
+                    "التأكد من سلامة المكان",
+                    "تحريك المصاب فورًا",
+                    "إعطاء المصاب الطعام"
+                ],
+                answer: 0
+            },
+
+            {
+                question: "ما التصرف الأولي المناسب عند وجود نزيف خارجي؟",
+                options: [
+                    "وضع التراب على الجرح",
+                    "الضغط المباشر بضمادة نظيفة",
+                    "إزالة الجسم المغروس بالقوة"
+                ],
+                answer: 1
+            },
+
+            {
+                question: "ما الذي يجب تجنبه عند التعامل مع الحروق؟",
+                options: [
+                    "تبريد الحرق بالماء الجاري",
+                    "طلب المساعدة للحروق الخطيرة",
+                    "وضع معجون الأسنان على الحرق"
+                ],
+                answer: 2
+            },
+
+            {
+                question: "ما الإجراء المناسب عند حدوث حادث في الطريق؟",
+                options: [
+                    "الدخول إلى المكان دون تقييم",
+                    "تأمين المكان وطلب المساعدة",
+                    "تحريك جميع المصابين"
+                ],
+                answer: 1
+            },
+
+            {
+                question: "ما فائدة حقيبة الإسعافات الأولية؟",
+                options: [
+                    "توفير المستلزمات الأساسية للإسعاف",
+                    "الاستغناء عن خدمات الطوارئ",
+                    "تشخيص الأمراض"
+                ],
+                answer: 0
+            }
+
+        ];
+
+
+        /* =====================================
+           إنشاء أسئلة الاختبار
+        ===================================== */
+
+        function renderExam() {
+
+            const root =
+                document.getElementById("examQuestions");
+
+            root.innerHTML = "";
+
+            finalQuestions.forEach((question, qIndex) => {
+
+                const box = document.createElement("div");
+
+                box.className = "exam-question";
+
+                const title = document.createElement("h4");
+
+                title.textContent =
+                    (qIndex + 1) + ". " + question.question;
+
+                box.appendChild(title);
+
+                question.options.forEach((option, index) => {
+
+                    const label = document.createElement("label");
+
+                    label.className = "exam-option";
+
+                    const input = document.createElement("input");
+
+                    input.type = "radio";
+                    input.name = "question-" + qIndex;
+                    input.value = index;
+
+                    const text = document.createElement("span");
+
+                    text.textContent = option;
+
+                    label.append(input, text);
+
+                    box.appendChild(label);
+
+                });
+
+                root.appendChild(box);
+
+            });
+
+        }
+
+
+        /* =====================================
+           تصحيح الاختبار النهائي
+        ===================================== */
+
+        function submitExam() {
+
+            const completed =
+                state.completedLessons.length === allLessons.length;
+
+            if (!completed) {
+
+                alert("أكمل جميع الدروس أولًا.");
+                return;
+
+            }
+
+            let score = 0;
+            let unanswered = 0;
+
+            finalQuestions.forEach((question, index) => {
+
+                const selected = document.querySelector(
+                    'input[name="question-' + index + '"]:checked'
+                );
+
+                if (!selected) {
+
+                    unanswered++;
+                    return;
+
+                }
+
+                if (Number(selected.value) === question.answer) {
+                    score++;
+                }
+
+            });
+
+
+            const result =
+                document.getElementById("examResult");
+
+            if (unanswered > 0) {
+
+                result.innerHTML =
+                    '<div class="notice warning">أجب عن جميع الأسئلة قبل تصحيح الاختبار.</div>';
+
+                return;
+
+            }
+
+            const percentage = Math.round(
+                score / finalQuestions.length * 100
+            );
+
+            document.getElementById("certificateForm")
+                .classList.add("hidden");
+
+            if (percentage >= 80) {
+
+                result.innerHTML = `
+                    <div class="notice" style="
+                        background:#e9f8f1;
+                        border-right-color:#15966a;
+                        color:#08734f;">
+                        🎉 تهانينا! لقد نجحت في الاختبار.
+                        <br>
+                        درجتك ${score} من ${finalQuestions.length}
+                        بنسبة ${percentage}%.
+                    </div>
+                `;
+
+                document.getElementById("certificateForm")
+                    .classList.remove("hidden");
+
+                window.lastExamScore = percentage;
+
+            } else {
+
+                result.innerHTML = `
+                    <div class="notice warning">
+                        درجتك ${score} من ${finalQuestions.length}
+                        بنسبة ${percentage}%.
+                        <br>
+                        تحتاج إلى 80% على الأقل للحصول على شهادة الإتمام.
+                        راجع الدروس ثم حاول مرة أخرى.
+                    </div>
+                `;
+
+            }
+
+        }
+
+
+        /* =====================================
+           إعادة الاختبار
+        ===================================== */
+
+        function resetExam() {
+
+            document.querySelectorAll(
+                '#examQuestions input[type="radio"]'
+            ).forEach(input => {
+                input.checked = false;
+            });
+
+            document.getElementById("examResult").innerHTML = "";
+
+            document.getElementById("certificateForm")
+                .classList.add("hidden");
+
+        }
+
+
+        /* =====================================
+           إصدار الشهادة
+        ===================================== */
+
+        function issueCertificate() {
+
+            const name = document
+                .getElementById("learnerName")
+                .value.trim();
+
+            if (!name) {
+
+                alert("يرجى كتابة اسم المتعلم.");
+
+                return;
+
+            }
+
+            if (!window.lastExamScore || window.lastExamScore < 80) {
+
+                alert("يجب اجتياز الاختبار أولًا.");
+
+                return;
+
+            }
+
+            state.certificate = {
+
+                name: name,
+
+                score: window.lastExamScore,
+
+                date: new Date().toLocaleDateString("ar"),
+
+                number: "FA-" + Date.now().toString().slice(-8)
+
+            };
+
+            saveState();
+
+            showCertificate();
+
+            document.getElementById("certificateSection")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+        }
+
+
+        /* =====================================
+           عرض الشهادة
+        ===================================== */
+
+        function showCertificate() {
+
+            if (!state.certificate) {
+                return;
+            }
+
+            const cert = state.certificate;
+
+            document.getElementById("certificateName").textContent =
+                cert.name;
+
+            document.getElementById("certificateScore").textContent =
+                cert.score + "%";
+
+            document.getElementById("certificateDate").textContent =
+                cert.date;
+
+            document.getElementById("certificateNumber").textContent =
+                cert.number;
+
+            document.getElementById("certificateArea")
+                .classList.add("visible");
+
+        }
+
+
+        /* =====================================
+           طباعة الشهادة أو حفظها PDF
+        ===================================== */
+
+        function printCertificate() {
+
+            if (!state.certificate) {
+
+                alert("أصدر الشهادة أولًا.");
+
+                return;
+
+            }
+
+            window.print();
+
+        }
+
+
+        /* =====================================
+           تحميل الشهادة كملف HTML مستقل
+        ===================================== */
+
+        function downloadCertificate() {
+
+            if (!state.certificate) {
+
+                alert("أصدر الشهادة أولًا.");
+
+                return;
+
+            }
+
+            const certificate =
+                document.getElementById("certificate").outerHTML;
+
+            const html = `
+                <!DOCTYPE html>
+                <html lang="ar" dir="rtl">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>شهادة الإتمام</title>
+
+                    <style>
+                        body {
+                            font-family:Tahoma,Arial,sans-serif;
+                            padding:30px;
+                            color:#173653;
+                        }
+
+                        .certificate {
+                            min-height:420px;
+                            padding:40px;
+                            text-align:center;
+                            border:10px double #c49b40;
+                            background:white;
+                        }
+
+                        .certificate-brand {
+                            color:#075985;
+                            font-size:22px;
+                            font-weight:bold;
+                        }
+
+                        .certificate h2 {
+                            color:#a07826;
+                            font-size:38px;
+                            margin:25px;
+                        }
+
+                        .certificate-name {
+                            display:inline-block;
+                            min-width:60%;
+                            padding:10px;
+                            border-bottom:1px solid #c49b40;
+                            color:#075985;
+                            font-size:30px;
+                            font-weight:bold;
+                        }
+
+                        .certificate-course {
+                            font-size:25px;
+                            color:#063b58;
+                        }
+
+                        .certificate-footer {
+                            display:flex;
+                            justify-content:space-around;
+                            margin-top:40px;
+                        }
+
+                        .certificate-footer div {
+                            border-top:1px solid #c49b40;
+                            padding:12px;
+                        }
+
+                        .certificate-footer span {
+                            display:block;
+                        }
+
+                        @media print {
+                            @page {
+                                size:landscape;
+                                margin:10mm;
+                            }
+                        }
+                    </style>
+                </head>
+
+                <body>
+                    ${certificate}
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(
+                [html],
+                { type: "text/html;charset=utf-8" }
+            );
+
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+
+            link.href = url;
+
+            link.download = "شهادة-الإسعافات-الأولية.html";
+
+            document.body.appendChild(link);
+
+            link.click();
+
+            link.remove();
+
+            URL.revokeObjectURL(url);
+
+        }
+
+
+        /* =====================================
+           مشاركة الشهادة
+        ===================================== */
+
+        async function shareCertificate() {
+
+            if (!state.certificate) {
+
+                alert("أصدر الشهادة أولًا.");
+
+                return;
+
+            }
+
+            const text =
+                "أتممت الاختبار التعليمي التجريبي في أساسيات الإسعافات الأولية " +
+                "على منصة معًا ننقذ الحياة، بنسبة نجاح " +
+                state.certificate.score + "%.";
+
+            if (navigator.share) {
+
+                try {
+
+                    await navigator.share({
+                        title: "شهادة إتمام تعليمية",
+                        text: text
+                    });
+
+                } catch (error) {
+
+                    // قد يلغي المستخدم نافذة المشاركة.
+
+                }
+
+            } else {
+
+                try {
+
+                    await navigator.clipboard.writeText(text);
+
+                    alert("تم نسخ نص الشهادة للمشاركة.");
+
+                } catch (error) {
+
+                    alert(text);
+
+                }
+
+            }
+
+        }
+
+
+        /* =====================================
+           مشاركة LinkedIn
+        ===================================== */
+
+        function shareLinkedIn() {
+
+            if (!state.certificate) {
+
+                alert("أصدر الشهادة أولًا.");
+
+                return;
+
+            }
+
+            const url =
+                "https://www.linkedin.com/sharing/share-offsite/?url=" +
+                encodeURIComponent(window.location.href);
+
+            window.open(
+                url,
+                "_blank",
+                "noopener,noreferrer"
+            );
+
+        }
+
+
+        /* =====================================
+           تشغيل الصفحة
+        ===================================== */
+
+        renderExam();
+
+        updateDashboard();
+
+        if (state.certificate) {
+            showCertificate();
+        }
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+</html>

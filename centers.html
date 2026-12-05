@@ -1,0 +1,2973 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>مراكز الطوارئ والدليل الجغرافي | معًا ننقذ الحياة</title>
+
+    <!-- مكتبة الخرائط -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+
+        :root {
+            --blue: #075985;
+            --dark: #063b58;
+            --light: #eaf6ff;
+            --green: #15966a;
+            --green-light: #e9f8f1;
+            --red: #dc2626;
+            --orange: #ea580c;
+            --purple: #9333ea;
+            --background: #f5faff;
+            --border: #dce8f2;
+            --text: #173653;
+            --muted: #718096;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input, select {
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(1200px, 94%);
+            margin: auto;
+        }
+
+        /* شريط التنقل */
+
+        header {
+            background: rgba(255,255,255,.97);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: var(--blue);
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--blue);
+            padding: 8px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 9px;
+        }
+
+        nav a:hover {
+            background: var(--light);
+        }
+
+        nav a.active {
+            background: var(--blue);
+            color: white;
+        }
+
+        nav a.emergency {
+            background: var(--red);
+            color: white;
+        }
+
+        /* الأزرار */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 11px 17px;
+            border: none;
+            border-radius: 10px;
+            background: var(--blue);
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(.95);
+        }
+
+        .btn-green {
+            background: var(--green);
+        }
+
+        .btn-red {
+            background: var(--red);
+        }
+
+        .btn-light {
+            background: var(--light);
+            color: var(--blue);
+            border: 1px solid var(--border);
+        }
+
+        .btn-gray {
+            background: #edf2f7;
+            color: var(--text);
+        }
+
+        /* البانر الرئيسي */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            align-items: center;
+            gap: 25px;
+            margin-top: 28px;
+            padding: clamp(25px, 5vw, 50px);
+            background: linear-gradient(120deg, white, #e3f4ff);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: 0 8px 25px #07598510;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 5px 13px;
+            margin-bottom: 14px;
+            color: var(--green);
+            background: var(--green-light);
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .hero h1 {
+            color: var(--dark);
+            font-size: clamp(29px, 4vw, 43px);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .hero-image {
+            min-height: 220px;
+            display: grid;
+            place-items: center;
+            font-size: 120px;
+            background: radial-gradient(circle, #d2f3e3, #d9efff);
+            border-radius: 35% 65% 55% 45%;
+        }
+
+        /* عناوين الأقسام */
+
+        section {
+            padding: 32px 0;
+        }
+
+        .section-heading {
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            color: var(--dark);
+            font-size: clamp(23px, 3vw, 29px);
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* البحث والتصفية */
+
+        .search-panel {
+            background: white;
+            padding: 23px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 7px 22px #07598509;
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: 1fr 180px auto;
+            gap: 11px;
+        }
+
+        .field {
+            width: 100%;
+            min-width: 0;
+            padding: 12px 14px;
+            background: #fbfdff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .field:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px #07598515;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 18px;
+        }
+
+        .filter-btn {
+            padding: 8px 13px;
+            background: white;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .filter-btn.active {
+            background: var(--blue);
+            color: white;
+            border-color: var(--blue);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--blue);
+        }
+
+        .location-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px;
+            margin-top: 17px;
+            border-radius: 11px;
+            background: var(--light);
+            font-size: 13px;
+            color: var(--dark);
+        }
+
+        .status-dot {
+            width: 11px;
+            height: 11px;
+            min-width: 11px;
+            border-radius: 50%;
+            background: #e6a31b;
+        }
+
+        .status-dot.success {
+            background: var(--green);
+        }
+
+        .status-dot.error {
+            background: var(--red);
+        }
+
+        /* الخريطة */
+
+        .map-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(280px, .8fr);
+            gap: 18px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 7px 22px #07598509;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .panel-header h3 {
+            font-size: 18px;
+            color: var(--dark);
+        }
+
+        .panel-header p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        #map {
+            width: 100%;
+            height: 450px;
+            background: #e7f1f7;
+            z-index: 1;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            padding: 14px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            display: inline-block;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+
+        .hospital-dot { background: var(--red); }
+        .pharmacy-dot { background: var(--green); }
+        .fire-dot { background: var(--orange); }
+        .blood-dot { background: var(--purple); }
+
+        /* قائمة المراكز */
+
+        .places-list {
+            max-height: 490px;
+            overflow-y: auto;
+            padding: 12px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .place-item {
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .place-item:hover,
+        .place-item.selected {
+            background: #f1f8ff;
+            border-color: #91c9e6;
+        }
+
+        .place-top {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .place-icon {
+            width: 43px;
+            height: 43px;
+            min-width: 43px;
+            display: grid;
+            place-items: center;
+            background: var(--light);
+            border-radius: 11px;
+            font-size: 23px;
+        }
+
+        .place-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .place-info h4 {
+            color: var(--blue);
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .place-info p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .place-distance {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .place-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 11px;
+        }
+
+        .place-actions a,
+        .place-actions button {
+            display: inline-block;
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: bold;
+            background: white;
+            color: var(--blue);
+        }
+
+        .place-actions .directions {
+            color: white;
+            background: var(--blue);
+            border-color: var(--blue);
+        }
+
+        .empty {
+            padding: 35px 14px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .empty-icon {
+            display: block;
+            font-size: 43px;
+            margin-bottom: 10px;
+        }
+
+        /* الجدول */
+
+        .table-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 7px 22px #07598509;
+        }
+
+        .table-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table-toolbar h3 {
+            font-size: 19px;
+            color: var(--dark);
+        }
+
+        .table-toolbar p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+            text-align: right;
+        }
+
+        thead {
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        th, td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e7eef4;
+            vertical-align: middle;
+        }
+
+        th {
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        td {
+            font-size: 12px;
+        }
+
+        tbody tr:hover {
+            background: #f4faff;
+        }
+
+        tbody tr.selected-row {
+            background: #e9f8f1;
+        }
+
+        .type-badge {
+            display: inline-block;
+            padding: 4px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
+            color: var(--blue);
+            background: var(--light);
+        }
+
+        .table-action {
+            padding: 6px 10px;
+            background: var(--blue);
+            color: white;
+            border: 0;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        /* تفاصيل المركز */
+
+        .details-card {
+            display: none;
+            padding: 25px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 7px 22px #07598509;
+        }
+
+        .details-card.visible {
+            display: block;
+        }
+
+        .details-title {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 20px;
+        }
+
+        .details-title h3 {
+            color: var(--dark);
+            font-size: 23px;
+            overflow-wrap: anywhere;
+        }
+
+        .details-title p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+        }
+
+        .detail-item {
+            padding: 15px;
+            background: #f8fbff;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+        }
+
+        .detail-item span {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+
+        .detail-item strong {
+            overflow-wrap: anywhere;
+            font-size: 13px;
+        }
+
+        .details-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* ملاحظات */
+
+        .notice {
+            padding: 18px;
+            border-radius: 12px;
+            border-right: 5px solid var(--red);
+            background: #fff1f2;
+            color: #991b1b;
+        }
+
+        .notice p {
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .information {
+            background: var(--light);
+            border-right: 5px solid var(--blue);
+            padding: 18px;
+            border-radius: 12px;
+            color: var(--dark);
+            font-size: 13px;
+        }
+
+        /* التذييل */
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px 12px;
+            margin-top: 35px;
+        }
+
+        footer p {
+            color: #cbdfea;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        footer a {
+            color: #bde7ff;
+        }
+
+        @media(max-width: 950px) {
+
+            .map-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .places-list {
+                max-height: 420px;
+            }
+
+        }
+
+        @media(max-width: 700px) {
+
+            .navbar {
+                justify-content: center;
+                padding: 12px 0;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 4px;
+            }
+
+            nav a {
+                font-size: 10px;
+                padding: 7px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                min-height: 160px;
+                grid-row: 1;
+            }
+
+            .search-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-grid .btn {
+                width: 100%;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #map {
+                height: 360px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- رأس الصفحة والتنقل -->
+
+    <header>
+
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                ❤️ معًا ننقذ الحياة
+            </a>
+
+            <nav>
+
+                <a href="index.html">
+                    🏠 الرئيسية
+                </a>
+
+                <a href="emergency.html" class="emergency">
+                    🚨 الطوارئ
+                </a>
+
+                <a href="courses.html">
+                    🎓 الدورات
+                </a>
+
+                <a href="cases.html">
+                    📚 دليل الحالات
+                </a>
+
+                <a href="centers.html" class="active">
+                    🗺️ المراكز
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- مقدمة الصفحة -->
+
+        <section>
+
+            <div class="hero">
+
+                <div>
+
+                    <span class="eyebrow">
+                        🗺️ الدليل الجغرافي للخدمات الطبية
+                    </span>
+
+                    <h1>
+                        اعثر على أقرب مركز مساعدة
+                    </h1>
+
+                    <p>
+                        استكشف مواقع المستشفيات والعيادات والصيدليات
+                        ومراكز الدفاع المدني وبنوك الدم من خلال خريطة تفاعلية
+                        وجدول منظم للمعلومات.
+                    </p>
+
+                    <button
+                        class="btn btn-green"
+                        onclick="locateUser()">
+
+                        📍 تحديد موقعي الآن
+
+                    </button>
+
+                </div>
+
+                <div class="hero-image">
+                    🗺️
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- البحث والتصفية -->
+
+        <section id="searchSection">
+
+            <div class="section-heading">
+
+                <h2>🔎 البحث عن المراكز القريبة</h2>
+
+                <p>حدد نوع المركز والمسافة أو ابحث باسمه.</p>
+
+            </div>
+
+            <div class="search-panel">
+
+                <div class="search-grid">
+
+                    <input
+                        type="search"
+                        class="field"
+                        id="searchInput"
+                        placeholder="ابحث عن مستشفى أو صيدلية أو مركز..."
+                        aria-label="البحث عن مركز"
+                    >
+
+                    <select class="field" id="radiusSelect">
+
+                        <option value="3000">ضمن 3 كم</option>
+
+                        <option value="5000">ضمن 5 كم</option>
+
+                        <option value="10000" selected>ضمن 10 كم</option>
+
+                        <option value="20000">ضمن 20 كم</option>
+
+                        <option value="50000">ضمن 50 كم</option>
+
+                    </select>
+
+                    <button
+                        class="btn btn-green"
+                        type="button"
+                        onclick="locateUser()">
+
+                        📍 تحديد موقعي
+
+                    </button>
+
+                </div>
+
+
+                <!-- تصفية حسب نوع المكان -->
+
+                <div class="filters">
+
+                    <button
+                        class="filter-btn active"
+                        data-filter="all">
+
+                        جميع المراكز
+
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-filter="hospital">
+
+                        🏥 المستشفيات والعيادات
+
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-filter="pharmacy">
+
+                        💊 الصيدليات
+
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-filter="fire">
+
+                        🚒 الدفاع المدني
+
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-filter="blood">
+
+                        🩸 بنوك الدم
+
+                    </button>
+
+                </div>
+
+
+                <!-- حالة الموقع -->
+
+                <div class="location-status" role="status">
+
+                    <span class="status-dot" id="statusDot"></span>
+
+                    <span id="locationStatus">
+                        جارٍ طلب إذن تحديد الموقع...
+                    </span>
+
+                </div>
+
+                <div style="margin-top:12px;">
+
+                    <button
+                        class="btn btn-light"
+                        type="button"
+                        onclick="searchMapCenter()">
+
+                        🔍 البحث في المنطقة الظاهرة بالخريطة
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- الخريطة وقائمة المراكز -->
+
+        <section id="mapSection">
+
+            <div class="section-heading">
+
+                <h2>📍 الخريطة التفاعلية</h2>
+
+                <p>اضغط على علامة المركز أو اسمه لعرض تفاصيله.</p>
+
+            </div>
+
+            <div class="map-layout">
+
+
+                <!-- الخريطة -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>خريطة مراكز الطوارئ</h3>
+                            <p id="mapSubtitle">
+                                الخريطة الافتراضية لمسقط
+                            </p>
+                        </div>
+
+                        <button
+                            class="btn btn-light"
+                            onclick="refreshSearch()">
+
+                            ↻ تحديث الخريطة
+
+                        </button>
+
+                    </div>
+
+                    <div id="map"></div>
+
+
+                    <!-- مفتاح الرموز -->
+
+                    <div class="legend">
+
+                        <span class="legend-item">
+                            <span class="legend-dot hospital-dot"></span>
+                            مستشفيات وعيادات
+                        </span>
+
+                        <span class="legend-item">
+                            <span class="legend-dot pharmacy-dot"></span>
+                            صيدليات
+                        </span>
+
+                        <span class="legend-item">
+                            <span class="legend-dot fire-dot"></span>
+                            الدفاع المدني
+                        </span>
+
+                        <span class="legend-item">
+                            <span class="legend-dot blood-dot"></span>
+                            بنوك الدم
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- قائمة المراكز -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>أقرب المراكز</h3>
+                            <p id="placesCount">
+                                لم يتم تحميل النتائج بعد.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="places-list" id="placesList">
+
+                        <div class="empty">
+
+                            <span class="empty-icon">📍</span>
+
+                            اضغط على تحديد موقعي للبحث عن المراكز القريبة.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- جدول المراكز -->
+
+        <section id="centersTable">
+
+            <div class="section-heading">
+
+                <h2>📋 جدول المراكز والخدمات الطبية</h2>
+
+                <p>
+                    يعرض الجدول بيانات المراكز التي تم العثور عليها
+                    حسب المنطقة ونطاق البحث.
+                </p>
+
+            </div>
+
+            <div class="table-panel">
+
+                <div class="table-toolbar">
+
+                    <div>
+                        <h3>دليل المراكز المتاحة</h3>
+                        <p id="tableCount">عدد النتائج: 0</p>
+                    </div>
+
+                    <button
+                        class="btn btn-light"
+                        type="button"
+                        onclick="exportTable()">
+
+                        ⬇️ تحميل الجدول CSV
+
+                    </button>
+
+                </div>
+
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>اسم المركز</th>
+
+                                <th>نوع المركز</th>
+
+                                <th>المسافة</th>
+
+                                <th>رقم الهاتف</th>
+
+                                <th>العنوان</th>
+
+                                <th>ساعات العمل</th>
+
+                                <th>التفاصيل</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tableBody">
+
+                            <tr>
+
+                                <td colspan="7" style="text-align:center;padding:35px;">
+
+                                    حدد موقعك لتحميل بيانات المراكز.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- تفاصيل المركز -->
+
+        <section id="detailsSection">
+
+            <div class="section-heading">
+
+                <h2>ℹ️ تفاصيل المركز المختار</h2>
+
+                <p>اضغط على أي مركز في الخريطة أو الجدول لعرض معلوماته.</p>
+
+            </div>
+
+            <div class="details-card" id="detailsCard">
+
+                <div class="details-title">
+
+                    <div class="place-icon" id="detailIcon">
+                        🏥
+                    </div>
+
+                    <div>
+
+                        <h3 id="detailName">اسم المركز</h3>
+
+                        <p id="detailType">نوع المركز</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="details-grid">
+
+                    <div class="detail-item">
+
+                        <span>📍 العنوان</span>
+
+                        <strong id="detailAddress">
+                            غير متوفر
+                        </strong>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <span>📏 المسافة التقريبية</span>
+
+                        <strong id="detailDistance">
+                            غير متوفر
+                        </strong>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <span>☎️ رقم الهاتف</span>
+
+                        <strong id="detailPhone">
+                            غير متوفر
+                        </strong>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <span>⭐ التقييم</span>
+
+                        <strong id="detailRating">
+                            غير متوفر
+                        </strong>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <span>🕒 ساعات العمل</span>
+
+                        <strong id="detailHours">
+                            غير متوفرة
+                        </strong>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <span>🗺️ الإحداثيات</span>
+
+                        <strong id="detailCoordinates">
+                            غير متوفرة
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="details-actions">
+
+                    <a
+                        href="#"
+                        id="detailDirections"
+                        class="btn"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        🗺️ اتجاهات Google Maps
+
+                    </a>
+
+                    <a
+                        href="#"
+                        id="detailCall"
+                        class="btn btn-green"
+                        hidden>
+
+                        ☎ الاتصال بالمركز
+
+                    </a>
+
+                    <button
+                        type="button"
+                        class="btn btn-light"
+                        onclick="showSelectedOnMap()">
+
+                        📍 إظهار على الخريطة
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ملاحظة مهمة -->
+
+        <section>
+
+            <div class="notice">
+
+                <h3>🚨 تنبيه مهم</h3>
+
+                <p>
+                    عند وجود حالة طبية خطيرة، اتصل بخدمات الطوارئ المحلية فورًا.
+                    الخريطة دليل استرشادي ولا تضمن توفر المراكز أو استمرار عملها.
+                    قد لا تتضمن البيانات أرقام الهواتف أو ساعات العمل أو التقييمات
+                    إذا لم تكن مسجلة في مصدر البيانات.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- معلومات البيانات -->
+
+        <section>
+
+            <div class="information">
+
+                <strong>ℹ️ حول الخريطة والبيانات</strong>
+
+                <p style="margin-top:7px;">
+
+                    تستخدم الصفحة خرائط OpenStreetMap وبيانات الأماكن من
+                    Overpass API. تعتمد النتائج على المعلومات المنشورة
+                    في المنطقة، وقد تختلف درجة اكتمالها.
+
+                    المسافات المعروضة تقريبية ومقاسة بخط مستقيم، وليست
+                    مسافة الطريق الفعلية.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- التذييل -->
+
+    <footer>
+
+        <h3>❤️ معًا ننقذ الحياة</h3>
+
+        <p>معرفة • تدريب • إنقاذ</p>
+
+        <p>
+            © <span id="year"></span> جميع الحقوق محفوظة
+        </p>
+
+        <p style="margin-top:14px;">
+
+            <a href="index.html">الرئيسية</a> |
+
+            <a href="emergency.html">الطوارئ</a> |
+
+            <a href="courses.html">الدورات</a> |
+
+            <a href="cases.html">دليل الحالات</a>
+
+        </p>
+
+    </footer>
+
+
+    <!-- مكتبة Leaflet -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+    <script>
+
+        /* =====================================
+           إعدادات الخريطة
+        ===================================== */
+
+        const DEFAULT_CENTER = [23.5880, 58.3829];
+
+        let map = null;
+
+        let userLocation = null;
+
+        let searchCenter = null;
+
+        let userMarker = null;
+
+        let markersLayer = null;
+
+        let allPlaces = [];
+
+        let visiblePlaces = [];
+
+        let selectedPlace = null;
+
+        let activeFilter = "all";
+
+        let requestController = null;
+
+
+        /* =====================================
+           عناصر الصفحة
+        ===================================== */
+
+        const locationStatus =
+            document.getElementById("locationStatus");
+
+        const statusDot =
+            document.getElementById("statusDot");
+
+        const placesList =
+            document.getElementById("placesList");
+
+        const placesCount =
+            document.getElementById("placesCount");
+
+        const tableBody =
+            document.getElementById("tableBody");
+
+        const tableCount =
+            document.getElementById("tableCount");
+
+        const searchInput =
+            document.getElementById("searchInput");
+
+        const radiusSelect =
+            document.getElementById("radiusSelect");
+
+
+        function setStatus(message, type = "normal") {
+
+            locationStatus.textContent = message;
+
+            statusDot.className = "status-dot";
+
+            if (type === "success") {
+                statusDot.classList.add("success");
+            }
+
+            if (type === "error") {
+                statusDot.classList.add("error");
+            }
+
+        }
+
+
+        /* =====================================
+           أنواع المراكز الطبية
+        ===================================== */
+
+        function getPlaceType(tags) {
+
+            const amenity = tags.amenity || "";
+
+            const healthcare = tags.healthcare || "";
+
+            const emergency = tags.emergency || "";
+
+
+            if (
+                amenity === "pharmacy" ||
+                healthcare === "pharmacy"
+            ) {
+
+                return {
+                    key: "pharmacy",
+                    label: "صيدلية",
+                    icon: "💊",
+                    color: "#15966a"
+                };
+
+            }
+
+
+            if (
+                amenity === "fire_station" ||
+                emergency === "fire_station" ||
+                emergency === "ambulance_station"
+            ) {
+
+                return {
+                    key: "fire",
+                    label: "مركز دفاع مدني / إسعاف",
+                    icon: "🚒",
+                    color: "#ea580c"
+                };
+
+            }
+
+
+            if (
+                amenity === "blood_bank" ||
+                amenity === "blood_donation" ||
+                healthcare === "blood_bank" ||
+                healthcare === "blood_donation"
+            ) {
+
+                return {
+                    key: "blood",
+                    label: "بنك دم / مركز تبرع بالدم",
+                    icon: "🩸",
+                    color: "#9333ea"
+                };
+
+            }
+
+
+            if (
+                amenity === "hospital" ||
+                healthcare === "hospital"
+            ) {
+
+                return {
+                    key: "hospital",
+                    label: "مستشفى",
+                    icon: "🏥",
+                    color: "#dc2626"
+                };
+
+            }
+
+
+            if (
+                amenity === "clinic" ||
+                amenity === "doctors" ||
+                healthcare === "clinic" ||
+                healthcare === "doctor" ||
+                healthcare === "doctors" ||
+                healthcare === "centre" ||
+                healthcare === "center" ||
+                healthcare === "emergency"
+            ) {
+
+                return {
+                    key: "hospital",
+                    label: "عيادة / مركز صحي",
+                    icon: "🩺",
+                    color: "#dc2626"
+                };
+
+            }
+
+            return null;
+
+        }
+
+
+        /* =====================================
+           استخراج بيانات المركز
+        ===================================== */
+
+        function getCoordinates(element) {
+
+            const lat = Number(
+                element.lat ?? element.center?.lat
+            );
+
+            const lon = Number(
+                element.lon ?? element.center?.lon
+            );
+
+            if (
+                !Number.isFinite(lat) ||
+                !Number.isFinite(lon)
+            ) {
+                return null;
+            }
+
+            return { lat, lon };
+
+        }
+
+
+        function getAddress(tags) {
+
+            const parts = [];
+
+            const street = tags["addr:street"];
+
+            const number = tags["addr:housenumber"];
+
+            const district =
+                tags["addr:suburb"] ||
+                tags["addr:neighbourhood"] ||
+                tags["addr:district"];
+
+            const city =
+                tags["addr:city"] ||
+                tags["addr:town"] ||
+                tags["addr:village"];
+
+
+            if (street) {
+                parts.push(
+                    number ? street + " " + number : street
+                );
+            }
+
+            if (district) {
+                parts.push(district);
+            }
+
+            if (city) {
+                parts.push(city);
+            }
+
+            return parts.length
+                ? parts.join("، ")
+                : "العنوان التفصيلي غير مسجل";
+
+        }
+
+
+        function getPhone(tags) {
+
+            return (
+                tags.phone ||
+                tags["contact:phone"] ||
+                tags["contact:mobile"] ||
+                tags.mobile ||
+                ""
+            );
+
+        }
+
+
+        function getHours(tags) {
+
+            return (
+                tags.opening_hours ||
+                ""
+            );
+
+        }
+
+
+        function getRating(tags) {
+
+            return (
+                tags.stars ||
+                tags.rating ||
+                ""
+            );
+
+        }
+
+
+        function getName(tags) {
+
+            return (
+                tags["name:ar"] ||
+                tags.name ||
+                tags.operator ||
+                "مركز صحي بدون اسم مسجل"
+            );
+
+        }
+
+
+        /* =====================================
+           حساب المسافة بين موقعين
+        ===================================== */
+
+        function distanceInMeters(first, second) {
+
+            const R = 6371000;
+
+            const toRad = value => value * Math.PI / 180;
+
+            const dLat = toRad(second.lat - first.lat);
+
+            const dLon = toRad(second.lon - first.lon);
+
+            const lat1 = toRad(first.lat);
+
+            const lat2 = toRad(second.lat);
+
+            const a =
+                Math.sin(dLat / 2) ** 2 +
+                Math.cos(lat1) *
+                Math.cos(lat2) *
+                Math.sin(dLon / 2) ** 2;
+
+            return 2 * R * Math.atan2(
+                Math.sqrt(a),
+                Math.sqrt(1 - a)
+            );
+
+        }
+
+
+        function formatDistance(meters) {
+
+            if (!Number.isFinite(meters)) {
+                return "غير متوفر";
+            }
+
+            if (meters < 1000) {
+                return Math.round(meters) + " متر";
+            }
+
+            return (meters / 1000).toFixed(1) + " كم";
+
+        }
+
+
+        /* =====================================
+           تهيئة الخريطة
+        ===================================== */
+
+        function initializeMap() {
+
+            if (typeof L === "undefined") {
+
+                setStatus(
+                    "تعذر تحميل مكتبة الخرائط. تحقق من اتصال الإنترنت.",
+                    "error"
+                );
+
+                return false;
+
+            }
+
+            map = L.map("map").setView(
+                DEFAULT_CENTER,
+                12
+            );
+
+
+            L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+                    maxZoom: 19,
+
+                    attribution:
+                        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'
+                }
+            ).addTo(map);
+
+
+            markersLayer = L.layerGroup().addTo(map);
+
+
+            map.whenReady(() => {
+
+                setTimeout(() => map.invalidateSize(), 250);
+
+            });
+
+            return true;
+
+        }
+
+
+        /* =====================================
+           أيقونات المراكز
+        ===================================== */
+
+        function createMarkerIcon(type) {
+
+            return L.divIcon({
+
+                className: "",
+
+                html: `
+                    <div style="
+                        width:38px;
+                        height:38px;
+                        display:flex;
+                        align-items:center;
+                        justify-content:center;
+                        border-radius:50%;
+                        background:${type.color};
+                        border:3px solid white;
+                        box-shadow:0 2px 8px #0003;
+                        font-size:18px;
+                    ">
+                        ${type.icon}
+                    </div>
+                `,
+
+                iconSize: [38, 38],
+
+                iconAnchor: [19, 19],
+
+                popupAnchor: [0, -19]
+
+            });
+
+        }
+
+
+        /* =====================================
+           تحديد موقع المستخدم GPS
+        ===================================== */
+
+        function locateUser() {
+
+            if (!navigator.geolocation) {
+
+                setStatus(
+                    "المتصفح لا يدعم تحديد الموقع الجغرافي.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            setStatus(
+                "جارٍ تحديد موقعك، يرجى السماح للمتصفح بالوصول إلى الموقع..."
+            );
+
+
+            navigator.geolocation.getCurrentPosition(
+
+                function(position) {
+
+                    userLocation = {
+
+                        lat: position.coords.latitude,
+
+                        lon: position.coords.longitude
+
+                    };
+
+                    searchCenter = { ...userLocation };
+
+
+                    map.setView(
+                        [userLocation.lat, userLocation.lon],
+                        14
+                    );
+
+
+                    if (userMarker) {
+                        map.removeLayer(userMarker);
+                    }
+
+
+                    userMarker = L.circleMarker(
+
+                        [userLocation.lat, userLocation.lon],
+
+                        {
+
+                            radius: 9,
+
+                            color: "#ffffff",
+
+                            weight: 3,
+
+                            fillColor: "#2563eb",
+
+                            fillOpacity: 1
+
+                        }
+
+                    ).addTo(map);
+
+
+                    userMarker.bindPopup(
+                        "📍 موقعك الحالي"
+                    );
+
+
+                    setStatus(
+                        "تم تحديد موقعك بنجاح. جارٍ البحث عن المراكز القريبة...",
+                        "success"
+                    );
+
+
+                    document.getElementById("mapSubtitle").textContent =
+                        "المراكز القريبة من موقعك الحالي";
+
+
+                    loadNearbyPlaces();
+
+                },
+
+
+                function(error) {
+
+                    let message =
+                        "تعذر تحديد الموقع. تحقق من أذونات المتصفح وحاول مرة أخرى.";
+
+
+                    if (error.code === error.PERMISSION_DENIED) {
+
+                        message =
+                            "تم رفض إذن الموقع. يمكنك تحريك الخريطة واختيار منطقة ثم الضغط على البحث في المنطقة الظاهرة بالخريطة.";
+
+                    }
+
+                    else if (error.code === error.POSITION_UNAVAILABLE) {
+
+                        message =
+                            "معلومات الموقع غير متاحة حاليًا.";
+
+                    }
+
+                    else if (error.code === error.TIMEOUT) {
+
+                        message =
+                            "انتهت مهلة تحديد الموقع. حاول مرة أخرى.";
+
+                    }
+
+
+                    setStatus(message, "error");
+
+                },
+
+
+                {
+
+                    enableHighAccuracy: true,
+
+                    timeout: 15000,
+
+                    maximumAge: 60000
+
+                }
+
+            );
+
+        }
+
+
+        /* =====================================
+           البحث في المنطقة الظاهرة بالخريطة
+        ===================================== */
+
+        function searchMapCenter() {
+
+            if (!map) return;
+
+            const center = map.getCenter();
+
+            searchCenter = {
+
+                lat: center.lat,
+
+                lon: center.lng
+
+            };
+
+            document.getElementById("mapSubtitle").textContent =
+                "المراكز حول المنطقة المحددة على الخريطة";
+
+
+            setStatus(
+                "جارٍ البحث في مركز المنطقة الظاهرة بالخريطة..."
+            );
+
+            loadNearbyPlaces();
+
+        }
+
+
+        /* =====================================
+           تحميل بيانات المراكز من OpenStreetMap
+        ===================================== */
+
+        async function loadNearbyPlaces() {
+
+            if (!searchCenter) {
+
+                setStatus(
+                    "حدد موقعك أولًا أو اختر منطقة من الخريطة.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            if (requestController) {
+                requestController.abort();
+            }
+
+
+            requestController = new AbortController();
+
+            const radius = Number(radiusSelect.value);
+
+            const lat = searchCenter.lat;
+
+            const lon = searchCenter.lon;
+
+
+            placesList.innerHTML = `
+                <div class="empty">
+                    <span class="empty-icon">⏳</span>
+                    جارٍ البحث عن المراكز القريبة...
+                </div>
+            `;
+
+
+            const query = `
+                [out:json][timeout:30];
+                (
+                    nwr(around:${radius},${lat},${lon})
+                    ["amenity"~"hospital|clinic|doctors|pharmacy|fire_station|blood_bank|blood_donation"];
+
+                    nwr(around:${radius},${lat},${lon})
+                    ["healthcare"~"hospital|clinic|doctor|doctors|pharmacy|blood_bank|blood_donation|emergency|centre|center"];
+
+                    nwr(around:${radius},${lat},${lon})
+                    ["emergency"~"fire_station|ambulance_station"];
+                );
+                out center tags;
+            `;
+
+
+            try {
+
+                const response = await fetch(
+                    "https://overpass-api.de/api/interpreter",
+
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/x-www-form-urlencoded;charset=UTF-8"
+
+                        },
+
+                        body: "data=" + encodeURIComponent(query),
+
+                        signal: requestController.signal
+
+                    }
+
+                );
+
+
+                if (!response.ok) {
+
+                    throw new Error("تعذر الوصول إلى مصدر بيانات الأماكن.");
+
+                }
+
+
+                const data = await response.json();
+
+                const uniquePlaces = new Map();
+
+
+                (data.elements || []).forEach(element => {
+
+                    const coordinates = getCoordinates(element);
+
+                    if (!coordinates) return;
+
+
+                    const tags = element.tags || {};
+
+                    const type = getPlaceType(tags);
+
+                    if (!type) return;
+
+
+                    const id = element.type + "-" + element.id;
+
+                    if (uniquePlaces.has(id)) return;
+
+
+                    const place = {
+
+                        id,
+
+                        name: getName(tags),
+
+                        type,
+
+                        lat: coordinates.lat,
+
+                        lon: coordinates.lon,
+
+                        address: getAddress(tags),
+
+                        phone: getPhone(tags),
+
+                        hours: getHours(tags),
+
+                        rating: getRating(tags),
+
+                        tags
+
+                    };
+
+
+                    place.distance = distanceInMeters(
+                        searchCenter,
+                        coordinates
+                    );
+
+
+                    uniquePlaces.set(id, place);
+
+                });
+
+
+                allPlaces = [...uniquePlaces.values()].sort(
+                    (a, b) => a.distance - b.distance
+                );
+
+
+                applyFilters();
+
+
+                setStatus(
+                    "تم تحديث المراكز. تعتمد النتائج على البيانات المسجلة في OpenStreetMap.",
+                    "success"
+                );
+
+
+                document.getElementById("mapSubtitle").textContent =
+                    "نطاق البحث: " + formatDistance(radius);
+
+
+            }
+
+            catch(error) {
+
+                if (error.name === "AbortError") {
+                    return;
+                }
+
+
+                allPlaces = [];
+
+                visiblePlaces = [];
+
+                applyFilters();
+
+
+                setStatus(
+                    "تعذر تحميل بيانات المراكز. تحقق من الإنترنت وحاول مرة أخرى.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        /* =====================================
+           تصفية المراكز
+        ===================================== */
+
+        function applyFilters() {
+
+            const query = searchInput.value.trim().toLowerCase();
+
+            const radius = Number(radiusSelect.value);
+
+
+            visiblePlaces = allPlaces.filter(place => {
+
+                const matchesType =
+                    activeFilter === "all" ||
+                    place.type.key === activeFilter;
+
+
+                const searchable = [
+
+                    place.name,
+
+                    place.type.label,
+
+                    place.address,
+
+                    place.phone,
+
+                    place.tags.operator || ""
+
+                ].join(" ").toLowerCase();
+
+
+                const matchesText =
+                    searchable.includes(query);
+
+
+                const matchesRadius =
+                    place.distance <= radius;
+
+
+                return matchesType && matchesText && matchesRadius;
+
+            });
+
+
+            renderPlaces();
+
+            renderTable();
+
+            renderMarkers();
+
+        }
+
+
+        searchInput.addEventListener(
+            "input",
+            applyFilters
+        );
+
+
+        document.querySelectorAll(".filter-btn").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                document.querySelectorAll(".filter-btn").forEach(item => {
+
+                    item.classList.remove("active");
+
+                });
+
+
+                button.classList.add("active");
+
+                activeFilter = button.dataset.filter;
+
+                applyFilters();
+
+            });
+
+        });
+
+
+        radiusSelect.addEventListener("change", () => {
+
+            if (searchCenter) {
+
+                loadNearbyPlaces();
+
+            }
+
+        });
+
+
+        /* =====================================
+           روابط الاتصال والاتجاهات
+        ===================================== */
+
+        function getDirectionsURL(place) {
+
+            return (
+                "https://www.google.com/maps/dir/?api=1&destination=" +
+                encodeURIComponent(place.lat + "," + place.lon)
+            );
+
+        }
+
+
+        function createLink(text, href, className) {
+
+            const link = document.createElement("a");
+
+            link.textContent = text;
+
+            link.href = href;
+
+            link.className = className || "";
+
+            link.target = "_blank";
+
+            link.rel = "noopener noreferrer";
+
+            return link;
+
+        }
+
+
+        function createCallLink(phone) {
+
+            const link = document.createElement("a");
+
+            link.textContent = "☎ اتصال";
+
+            link.href = "tel:" + phone.replace(/[^\d+]/g, "");
+
+            link.className = "phone-link";
+
+            return link;
+
+        }
+
+
+        /* =====================================
+           عرض قائمة المراكز
+        ===================================== */
+
+        function renderPlaces() {
+
+            placesList.innerHTML = "";
+
+            placesCount.textContent =
+                "عدد المراكز: " + visiblePlaces.length;
+
+
+            if (visiblePlaces.length === 0) {
+
+                placesList.innerHTML = `
+                    <div class="empty">
+                        <span class="empty-icon">🔎</span>
+                        لا توجد مراكز مطابقة.
+                        <br>
+                        جرّب تغيير التصنيف أو زيادة نطاق البحث.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            visiblePlaces.forEach(place => {
+
+                const article = document.createElement("article");
+
+                article.className = "place-item";
+
+                article.tabIndex = 0;
+
+                article.setAttribute("role", "button");
+
+                article.setAttribute(
+                    "aria-label",
+                    "عرض تفاصيل " + place.name
+                );
+
+
+                if (selectedPlace?.id === place.id) {
+
+                    article.classList.add("selected");
+
+                }
+
+
+                const top = document.createElement("div");
+
+                top.className = "place-top";
+
+
+                const icon = document.createElement("div");
+
+                icon.className = "place-icon";
+
+                icon.textContent = place.type.icon;
+
+
+                const info = document.createElement("div");
+
+                info.className = "place-info";
+
+
+                const title = document.createElement("h4");
+
+                title.textContent = place.name;
+
+
+                const address = document.createElement("p");
+
+                address.textContent = place.address;
+
+
+                const type = document.createElement("p");
+
+                type.textContent = place.type.label;
+
+
+                const distance = document.createElement("div");
+
+                distance.className = "place-distance";
+
+                distance.textContent =
+                    "📏 يبعد " + formatDistance(place.distance);
+
+
+                info.append(title, address, type, distance);
+
+                top.append(icon, info);
+
+
+                const actions = document.createElement("div");
+
+                actions.className = "place-actions";
+
+
+                const directions = createLink(
+                    "🗺️ الاتجاهات",
+                    getDirectionsURL(place),
+                    "directions"
+                );
+
+                actions.appendChild(directions);
+
+
+                if (place.phone) {
+
+                    actions.appendChild(
+                        createCallLink(place.phone)
+                    );
+
+                }
+
+
+                article.append(top, actions);
+
+
+                article.addEventListener("click", event => {
+
+                    if (event.target.closest("a")) return;
+
+                    selectPlace(place);
+
+                });
+
+
+                article.addEventListener("keydown", event => {
+
+                    if (
+                        event.key === "Enter" ||
+                        event.key === " "
+                    ) {
+
+                        event.preventDefault();
+
+                        selectPlace(place);
+
+                    }
+
+                });
+
+
+                placesList.appendChild(article);
+
+            });
+
+        }
+
+
+        /* =====================================
+           عرض العلامات على الخريطة
+        ===================================== */
+
+        function renderMarkers() {
+
+            markersLayer.clearLayers();
+
+
+            visiblePlaces.forEach(place => {
+
+                const marker = L.marker(
+
+                    [place.lat, place.lon],
+
+                    {
+
+                        icon: createMarkerIcon(place.type)
+
+                    }
+
+                );
+
+
+                const popup = document.createElement("div");
+
+                const name = document.createElement("strong");
+
+                name.textContent = place.name;
+
+
+                const type = document.createElement("p");
+
+                type.textContent = place.type.label;
+
+
+                const distance = document.createElement("p");
+
+                distance.textContent =
+                    "المسافة: " + formatDistance(place.distance);
+
+
+                const button = document.createElement("button");
+
+                button.type = "button";
+
+                button.textContent = "عرض التفاصيل";
+
+                button.style.cssText =
+                    "margin-top:8px;padding:6px 10px;" +
+                    "border:0;border-radius:7px;" +
+                    "background:#075985;color:white;cursor:pointer;";
+
+
+                button.addEventListener("click", () => {
+
+                    selectPlace(place);
+
+                });
+
+
+                popup.append(name, type, distance, button);
+
+
+                marker.bindPopup(popup);
+
+
+                marker.on("click", () => {
+
+                    selectedPlace = place;
+
+                    renderPlaces();
+
+                    renderTable();
+
+                });
+
+
+                marker.addTo(markersLayer);
+
+                place.marker = marker;
+
+            });
+
+        }
+
+
+        /* =====================================
+           إنشاء خلية الجدول
+        ===================================== */
+
+        function createCell(text) {
+
+            const td = document.createElement("td");
+
+            td.textContent = text || "غير متوفر";
+
+            return td;
+
+        }
+
+
+        /* =====================================
+           عرض الجدول
+        ===================================== */
+
+        function renderTable() {
+
+            tableBody.innerHTML = "";
+
+
+            tableCount.textContent =
+                "عدد النتائج: " + visiblePlaces.length;
+
+
+            if (visiblePlaces.length === 0) {
+
+                const row = document.createElement("tr");
+
+                const cell = createCell(
+                    "لا توجد بيانات متاحة في نطاق البحث."
+                );
+
+                cell.colSpan = 7;
+
+                cell.style.textAlign = "center";
+
+                cell.style.padding = "30px";
+
+                row.appendChild(cell);
+
+                tableBody.appendChild(row);
+
+                return;
+
+            }
+
+
+            visiblePlaces.forEach(place => {
+
+                const row = document.createElement("tr");
+
+                if (selectedPlace?.id === place.id) {
+
+                    row.classList.add("selected-row");
+
+                }
+
+
+                row.appendChild(
+                    createCell(place.name)
+                );
+
+
+                const typeCell = document.createElement("td");
+
+                const badge = document.createElement("span");
+
+                badge.className = "type-badge";
+
+                badge.textContent = place.type.label;
+
+                typeCell.appendChild(badge);
+
+                row.appendChild(typeCell);
+
+
+                row.appendChild(
+                    createCell(formatDistance(place.distance))
+                );
+
+
+                const phoneCell = document.createElement("td");
+
+                if (place.phone) {
+
+                    const phoneLink = document.createElement("a");
+
+                    phoneLink.href =
+                        "tel:" + place.phone.replace(/[^\d+]/g, "");
+
+                    phoneLink.textContent = place.phone;
+
+                    phoneCell.appendChild(phoneLink);
+
+                } else {
+
+                    phoneCell.textContent = "غير مسجل";
+
+                }
+
+                row.appendChild(phoneCell);
+
+
+                row.appendChild(
+                    createCell(place.address)
+                );
+
+
+                row.appendChild(
+                    createCell(place.hours)
+                );
+
+
+                const actionCell = document.createElement("td");
+
+                const viewButton = document.createElement("button");
+
+                viewButton.type = "button";
+
+                viewButton.className = "table-action";
+
+                viewButton.textContent = "عرض";
+
+                viewButton.addEventListener("click", () => {
+
+                    selectPlace(place);
+
+                });
+
+
+                actionCell.appendChild(viewButton);
+
+                row.appendChild(actionCell);
+
+
+                tableBody.appendChild(row);
+
+            });
+
+        }
+
+
+        /* =====================================
+           تفاصيل المركز المختار
+        ===================================== */
+
+        function selectPlace(place) {
+
+            selectedPlace = place;
+
+
+            document.getElementById("detailIcon").textContent =
+                place.type.icon;
+
+
+            document.getElementById("detailName").textContent =
+                place.name;
+
+
+            document.getElementById("detailType").textContent =
+                place.type.label;
+
+
+            document.getElementById("detailAddress").textContent =
+                place.address;
+
+
+            document.getElementById("detailDistance").textContent =
+                formatDistance(place.distance);
+
+
+            document.getElementById("detailPhone").textContent =
+                place.phone || "غير مسجل";
+
+
+            document.getElementById("detailRating").textContent =
+                place.rating
+                    ? place.rating
+                    : "لا يوجد تقييم مسجل";
+
+
+            document.getElementById("detailHours").textContent =
+                place.hours || "غير مسجلة";
+
+
+            document.getElementById("detailCoordinates").textContent =
+                place.lat.toFixed(5) + ", " + place.lon.toFixed(5);
+
+
+            document.getElementById("detailDirections").href =
+                getDirectionsURL(place);
+
+
+            const callButton =
+                document.getElementById("detailCall");
+
+
+            if (place.phone) {
+
+                callButton.href =
+                    "tel:" + place.phone.replace(/[^\d+]/g, "");
+
+                callButton.hidden = false;
+
+            } else {
+
+                callButton.hidden = true;
+
+            }
+
+
+            document.getElementById("detailsCard")
+                .classList.add("visible");
+
+
+            map.setView(
+                [place.lat, place.lon],
+                16
+            );
+
+
+            if (place.marker) {
+
+                place.marker.openPopup();
+
+            }
+
+
+            renderPlaces();
+
+            renderTable();
+
+
+            document.getElementById("detailsSection")
+                .scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+        }
+
+
+        /* =====================================
+           إظهار المركز المحدد على الخريطة
+        ===================================== */
+
+        function showSelectedOnMap() {
+
+            if (!selectedPlace) return;
+
+            document.getElementById("mapSection")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+
+            map.setView(
+                [selectedPlace.lat, selectedPlace.lon],
+                17
+            );
+
+
+            if (selectedPlace.marker) {
+
+                selectedPlace.marker.openPopup();
+
+            }
+
+        }
+
+
+        /* =====================================
+           تحديث البحث
+        ===================================== */
+
+        function refreshSearch() {
+
+            if (!searchCenter) {
+
+                locateUser();
+
+            } else {
+
+                loadNearbyPlaces();
+
+            }
+
+        }
+
+
+        /* =====================================
+           تحميل الجدول بصيغة CSV
+        ===================================== */
+
+        function exportTable() {
+
+            if (visiblePlaces.length === 0) {
+
+                alert("لا توجد بيانات لتحميلها.");
+
+                return;
+
+            }
+
+
+            const rows = [
+
+                [
+                    "اسم المركز",
+                    "النوع",
+                    "المسافة",
+                    "الهاتف",
+                    "العنوان",
+                    "ساعات العمل",
+                    "خط العرض",
+                    "خط الطول"
+                ],
+
+                ...visiblePlaces.map(place => [
+
+                    place.name,
+
+                    place.type.label,
+
+                    formatDistance(place.distance),
+
+                    place.phone || "",
+
+                    place.address,
+
+                    place.hours,
+
+                    place.lat,
+
+                    place.lon
+
+                ])
+
+            ];
+
+
+            const csv = rows.map(row =>
+
+                row.map(value =>
+
+                    '"' + String(value).replace(/"/g, '""') + '"'
+
+                ).join(",")
+
+            ).join("\n");
+
+
+            const blob = new Blob(
+
+                ["\uFEFF" + csv],
+
+                { type: "text/csv;charset=utf-8;" }
+
+            );
+
+
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+
+            link.href = url;
+
+            link.download = "emergency-centers.csv";
+
+            document.body.appendChild(link);
+
+            link.click();
+
+            link.remove();
+
+            URL.revokeObjectURL(url);
+
+        }
+
+
+        /* =====================================
+           تغيير الفلاتر
+        ===================================== */
+
+        document.querySelectorAll(".filter-btn").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                document.querySelectorAll(".filter-btn").forEach(item => {
+
+                    item.classList.remove("active");
+
+                });
+
+                button.classList.add("active");
+
+                activeFilter = button.dataset.filter;
+
+                applyFilters();
+
+            });
+
+        });
+
+
+        searchInput.addEventListener("input", applyFilters);
+
+
+        radiusSelect.addEventListener("change", () => {
+
+            if (searchCenter) {
+
+                loadNearbyPlaces();
+
+            }
+
+        });
+
+
+        /* =====================================
+           تشغيل الصفحة
+        ===================================== */
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        if (initializeMap()) {
+
+            // طلب إذن الموقع عند فتح الصفحة.
+
+            locateUser();
+
+        }
+
+    </script>
+
+</body>
+</html>

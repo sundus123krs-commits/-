@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وضع الطوارئ الفوري | معًا ننقذ الحياة</title>
+
+    <style>
+        :root {
+            --blue: #075985;
+            --dark: #063b58;
+            --light: #eaf6ff;
+            --green: #15966a;
+            --red: #dc2626;
+            --background: #f4f8fc;
+            --border: #dce8f2;
+            --text: #173653;
+            --muted: #718096;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(1050px, 94%);
+            margin: auto;
+        }
+
+        /* شريط التنقل */
+
+        header {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: var(--blue);
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        nav a {
+            padding: 8px 11px;
+            border-radius: 9px;
+            color: var(--blue);
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        nav a:hover {
+            background: var(--light);
+        }
+
+        nav a.active {
+            background: var(--blue);
+            color: white;
+        }
+
+        nav .emergency-link {
+            background: var(--red);
+            color: white;
+        }
+
+        /* الأزرار */
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 19px;
+            border: none;
+            border-radius: 11px;
+            background: var(--blue);
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(.95);
+        }
+
+        .btn-red {
+            background: var(--red);
+        }
+
+        .btn-green {
+            background: var(--green);
+        }
+
+        .btn-light {
+            background: var(--light);
+            color: var(--blue);
+            border: 1px solid var(--border);
+        }
+
+        .btn-gray {
+            background: #e8eef4;
+            color: var(--text);
+        }
+
+        /* المقدمة */
+
+        .alert-banner {
+            margin-top: 25px;
+            padding: 30px 20px;
+            text-align: center;
+            background: linear-gradient(120deg, #dc2626, #991b1b);
+            color: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px #dc262625;
+        }
+
+        .alert-banner .alarm {
+            font-size: 45px;
+        }
+
+        .alert-banner h1 {
+            font-size: clamp(26px, 4vw, 38px);
+            margin: 8px 0;
+        }
+
+        .alert-banner p {
+            font-size: 15px;
+            color: #fff0f0;
+        }
+
+        /* الاتصال بالطوارئ */
+
+        .call-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            padding: 25px;
+            margin-top: 22px;
+            text-align: center;
+            box-shadow: 0 5px 18px #07598509;
+        }
+
+        .call-panel h2 {
+            color: var(--dark);
+        }
+
+        .call-button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            max-width: 550px;
+            min-height: 85px;
+            margin: 17px auto;
+            background: var(--red);
+            color: white;
+            border-radius: 15px;
+            font-size: clamp(23px, 4vw, 31px);
+            font-weight: bold;
+            box-shadow: 0 6px 0 #991b1b;
+            transition: .2s;
+        }
+
+        .call-button:hover {
+            background: #b91c1c;
+        }
+
+        .call-panel p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* الأقسام */
+
+        section {
+            padding: 28px 0;
+        }
+
+        .section-heading {
+            margin-bottom: 18px;
+        }
+
+        .section-heading h2 {
+            color: var(--dark);
+            font-size: 25px;
+        }
+
+        .section-heading p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* اختيار الحالة */
+
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
+        }
+
+        .scenario-card {
+            text-align: center;
+            border: 2px solid var(--border);
+            border-radius: 17px;
+            padding: 24px 16px;
+            background: white;
+            color: var(--text);
+            transition: .2s;
+        }
+
+        .scenario-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--blue);
+        }
+
+        .scenario-card.active {
+            background: var(--light);
+            border-color: var(--blue);
+            box-shadow: 0 5px 18px #07598515;
+        }
+
+        .scenario-card .icon {
+            font-size: 48px;
+            display: block;
+        }
+
+        .scenario-card h3 {
+            color: var(--blue);
+            font-size: 19px;
+            margin: 9px 0 4px;
+        }
+
+        .scenario-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* بطاقات الإرشادات */
+
+        .guide-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: clamp(18px, 4vw, 30px);
+            box-shadow: 0 7px 22px #07598509;
+        }
+
+        .guide-header {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .guide-icon {
+            width: 65px;
+            height: 65px;
+            min-width: 65px;
+            display: grid;
+            place-items: center;
+            font-size: 38px;
+            background: var(--light);
+            border-radius: 15px;
+        }
+
+        .guide-header h2 {
+            font-size: 23px;
+            color: var(--blue);
+        }
+
+        .guide-header p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* الرسوم التوضيحية */
+
+        .visual-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 13px;
+            margin: 20px 0;
+        }
+
+        .visual-card {
+            padding: 20px 12px;
+            text-align: center;
+            border: 1px solid var(--border);
+            background: #f4faff;
+            border-radius: 14px;
+        }
+
+        .visual-card .visual-icon {
+            font-size: 51px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .visual-card h3 {
+            font-size: 14px;
+            color: var(--blue);
+        }
+
+        .visual-card p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        /* خطوات الإسعاف */
+
+        .step-list {
+            list-style: none;
+            counter-reset: steps;
+        }
+
+        .step-list li {
+            counter-increment: steps;
+            position: relative;
+            padding: 13px 55px 13px 10px;
+            border-bottom: 1px solid #edf1f5;
+            font-size: 15px;
+        }
+
+        .step-list li::before {
+            content: counter(steps);
+            position: absolute;
+            right: 4px;
+            top: 13px;
+            width: 35px;
+            height: 35px;
+            display: grid;
+            place-items: center;
+            background: var(--blue);
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        .warning {
+            padding: 17px;
+            margin-top: 20px;
+            color: #991b1b;
+            background: #fff1f2;
+            border-right: 5px solid var(--red);
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .info {
+            padding: 17px;
+            margin-top: 17px;
+            background: var(--light);
+            border-right: 5px solid var(--blue);
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        /* المساعد الصوتي */
+
+        .voice-panel {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+            padding: 16px;
+            background: #f3f8fd;
+            border-radius: 13px;
+        }
+
+        .voice-panel h3 {
+            width: 100%;
+            color: var(--blue);
+            font-size: 17px;
+        }
+
+        /* المؤقت */
+
+        .timer-card {
+            text-align: center;
+            color: white;
+            padding: 30px 20px;
+            background: linear-gradient(140deg, #123d5a, #062a43);
+            border-radius: 20px;
+            box-shadow: 0 8px 25px #063b5825;
+        }
+
+        .timer-card h2 {
+            font-size: 25px;
+        }
+
+        .timer-display {
+            font-size: clamp(55px, 11vw, 88px);
+            font-weight: bold;
+            direction: ltr;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.5;
+        }
+
+        .timer-status {
+            min-height: 30px;
+            color: #d0e4f0;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .timer-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .timer-note {
+            color: #cbdfea;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        /* إيقاع الضغطات */
+
+        .metronome {
+            padding: 20px;
+            margin-top: 22px;
+            border-radius: 15px;
+            background: #244a64;
+        }
+
+        .pulse {
+            width: 65px;
+            height: 65px;
+            margin: 15px auto;
+            border-radius: 50%;
+            background: #4ade80;
+        }
+
+        .pulse.beat {
+            animation: beat .18s ease-out;
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            70% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* فحص التنفس */
+
+        .breathing-card {
+            padding: 23px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+        }
+
+        .breathing-card h2 {
+            color: var(--blue);
+        }
+
+        .breathing-card p {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 8px 0 15px;
+        }
+
+        /* الرسائل */
+
+        .message {
+            margin-top: 15px;
+            padding: 14px;
+            background: var(--light);
+            border-radius: 10px;
+            font-size: 13px;
+            color: var(--blue);
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 28px 10px;
+            margin-top: 35px;
+        }
+
+        footer p {
+            color: #cbdfea;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media(max-width: 800px) {
+            .navbar {
+                justify-content: center;
+                padding: 12px 0;
+            }
+
+            .hero-image {
+                min-height: 230px;
+            }
+
+            .visual-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            nav {
+                justify-content: center;
+                gap: 4px;
+            }
+
+            nav a {
+                font-size: 11px;
+                padding: 7px;
+            }
+
+            .scenario-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .visual-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .guide-header {
+                align-items: flex-start;
+            }
+
+            .voice-panel .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- شريط التنقل بين الصفحات -->
+
+    <header>
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                ❤️ معًا ننقذ الحياة
+            </a>
+
+            <nav>
+                <a href="index.html">🏠 الرئيسية</a>
+
+                <a href="emergency.html" class="active emergency-link">
+                    🚨 الطوارئ
+                </a>
+
+                <a href="courses.html">🎓 الدورات</a>
+
+                <a href="cases.html">📚 دليل الحالات</a>
+
+                <a href="centers.html">🗺️ المراكز</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <!-- تنبيه الطوارئ -->
+
+        <section>
+
+            <div class="alert-banner">
+
+                <div class="alarm">🚨</div>
+
+                <h1>وضع الطوارئ الفوري</h1>
+
+                <p>
+                    اتبع التعليمات خطوة بخطوة.
+                    لا تؤخر الاتصال بالطوارئ للحصول على المعلومات من الموقع.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- الاتصال السريع -->
+
+        <section>
+
+            <div class="call-panel">
+
+                <h2>📞 اتصل بخدمات الطوارئ</h2>
+
+                <a href="tel:9999" class="call-button">
+                    ☎ اتصال بالطوارئ — 9999
+                </a>
+
+                <p>
+                    رقم الطوارئ في سلطنة عُمان.
+                    اضغط على الزر للاتصال من هاتفك.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- اختيار الحالة -->
+
+        <section>
+
+            <div class="section-heading">
+                <h2>اختر الحالة الإسعافية</h2>
+                <p>حدد الحالة لعرض التعليمات المناسبة.</p>
+            </div>
+
+            <div class="scenario-grid">
+
+                <button
+                    class="scenario-card active"
+                    id="cprButton"
+                    onclick="showGuide('cpr')"
+                    aria-pressed="true"
+                    type="button">
+
+                    <span class="icon">❤️</span>
+
+                    <h3>الإنعاش القلبي الرئوي</h3>
+
+                    <p>عند عدم الاستجابة وعدم وجود تنفس طبيعي.</p>
+
+                </button>
+
+
+                <button
+                    class="scenario-card"
+                    id="chokingButton"
+                    onclick="showGuide('choking')"
+                    aria-pressed="false"
+                    type="button">
+
+                    <span class="icon">🫁</span>
+
+                    <h3>الاختناق</h3>
+
+                    <p>عند انسداد مجرى التنفس بسبب الطعام أو جسم غريب.</p>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- إرشادات الإنعاش -->
+
+        <section id="cprGuide">
+
+            <div class="guide-card">
+
+                <div class="guide-header">
+
+                    <div class="guide-icon">❤️</div>
+
+                    <div>
+                        <h2>الإنعاش القلبي الرئوي للبالغين</h2>
+
+                        <p>
+                            اتصل بالطوارئ أولًا، ثم اتبع الخطوات التالية.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- الرسوم التوضيحية -->
+
+                <h3 style="color:var(--blue);margin-bottom:10px;">
+                    📷 خطوات توضيحية
+                </h3>
+
+                <div class="visual-steps">
+
+                    <div class="visual-card">
+                        <span class="visual-icon">🧍</span>
+                        <h3>1. افحص الاستجابة</h3>
+                        <p>نادِ المصاب والمس كتفيه برفق.</p>
+                    </div>
+
+                    <div class="visual-card">
+                        <span class="visual-icon">📞</span>
+                        <h3>2. اتصل بالطوارئ</h3>
+                        <p>اطلب المساعدة وجهاز AED إن توفر.</p>
+                    </div>
+
+                    <div class="visual-card">
+                        <span class="visual-icon">👐</span>
+                        <h3>3. ضع يديك</h3>
+                        <p>ضع كعب اليد في منتصف الصدر.</p>
+                    </div>
+
+                    <div class="visual-card">
+                        <span class="visual-icon">💗</span>
+                        <h3>4. ابدأ الضغطات</h3>
+                        <p>اضغط بمعدل 100–120 ضغطة في الدقيقة.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- الخطوات -->
+
+                <h3 style="color:var(--blue);margin-bottom:12px;">
+                    ماذا تفعل خطوة بخطوة؟
+                </h3>
+
+                <ol class="step-list" id="cprSteps">
+
+                    <li>
+                        تأكد من سلامة المكان لك وللمصاب.
+                    </li>
+
+                    <li>
+                        تحقق من استجابة المصاب عن طريق مناداته
+                        ولمس كتفيه برفق.
+                    </li>
+
+                    <li>
+                        افحص التنفس الطبيعي سريعًا لمدة لا تتجاوز
+                        10 ثوانٍ. اللهاث المتقطع ليس تنفسًا طبيعيًا.
+                    </li>
+
+                    <li>
+                        إذا لم يستجب المصاب ولم يتنفس بصورة طبيعية،
+                        اتصل بالطوارئ فورًا، وشغّل مكبر صوت الهاتف،
+                        واطلب جهاز إزالة الرجفان الآلي (AED) إن توفر.
+                    </li>
+
+                    <li>
+                        ضع المصاب على ظهره فوق سطح صلب ومستوٍ،
+                        وضع كعب يدك في منتصف الصدر، مع وضع اليد الأخرى فوقها.
+                    </li>
+
+                    <li>
+                        ابدأ ضغطات صدرية بسرعة من 100 إلى 120 ضغطة
+                        في الدقيقة وبعمق نحو 5 إلى 6 سم للبالغ.
+                    </li>
+
+                    <li>
+                        اسمح للصدر بالعودة إلى وضعه الطبيعي بعد كل ضغطة،
+                        وقلّل التوقفات قدر الإمكان.
+                    </li>
+
+                    <li>
+                        إذا كنت مدربًا على إعطاء الأنفاس، استخدم 30 ضغطة
+                        ونفسين. وإذا لم تكن مدربًا، اتبع تعليمات موظف الطوارئ
+                        بشأن الإنعاش بالضغطات فقط.
+                    </li>
+
+                    <li>
+                        شغّل جهاز إزالة الرجفان الآلي فور وصوله
+                        واتبع التعليمات الصوتية للجهاز.
+                    </li>
+
+                </ol>
+
+
+                <div class="warning">
+                    <strong>⚠️ تحذير:</strong>
+                    هذه الإرشادات خاصة بالبالغين. تختلف إجراءات الأطفال
+                    والرضع. لا تؤخر الاتصال بالطوارئ أو بدء الإنعاش عند الحاجة.
+                </div>
+
+
+                <!-- المساعد الصوتي -->
+
+                <div class="voice-panel">
+
+                    <h3>🔊 المساعد الصوتي</h3>
+
+                    <button
+                        class="btn"
+                        type="button"
+                        onclick="readGuide('cpr')">
+
+                        ▶ قراءة التعليمات بصوت
+                    </button>
+
+                    <button
+                        class="btn btn-light"
+                        type="button"
+                        onclick="stopVoice()">
+
+                        ⏹ إيقاف الصوت
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- إرشادات الاختناق -->
+
+        <section id="chokingGuide" hidden>
+
+            <div class="guide-card">
+
+                <div class="guide-header">
+
+                    <div class="guide-icon">🫁</div>
+
+                    <div>
+                        <h2>الإسعافات الأولية للاختناق لدى البالغين</h2>
+
+                        <p>
+                            عند عدم القدرة على الكلام أو التنفس أو السعال بفعالية.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="visual-steps">
+
+                    <div class="visual-card">
+                        <span class="visual-icon">🗣️</span>
+                        <h3>1. قيّم الاختناق</h3>
+                        <p>هل يستطيع المصاب الكلام أو السعال؟</p>
+                    </div>
+
+                    <div class="visual-card">
+                        <span class="visual-icon">✋</span>
+                        <h3>2. خمس ضربات ظهر</h3>
+                        <p>بين لوحي الكتفين براحة اليد.</p>
+                    </div>
+
+                    <div class="visual-card">
+                        <span class="visual-icon">🫂</span>
+                        <h3>3. خمس ضغطات بطنية</h3>
+                        <p>إذا لم يزل الانسداد، للبالغ المناسب.</p>
+                    </div>
+
+                </div>
+
+
+                <h3 style="color:var(--blue);margin-bottom:12px;">
+                    ماذا تفعل خطوة بخطوة؟
+                </h3>
+
+                <ol class="step-list" id="chokingSteps">
+
+                    <li>
+                        إذا كان الشخص يسعل بقوة ويستطيع الكلام والتنفس،
+                        شجعه على مواصلة السعال وراقبه.
+                    </li>
+
+                    <li>
+                        إذا تعذر عليه الكلام أو التنفس أو السعال بفعالية،
+                        اطلب المساعدة واتصل بالطوارئ فورًا.
+                    </li>
+
+                    <li>
+                        أمل الشخص إلى الأمام، وقدم خمس ضربات منفصلة
+                        بين لوحي الكتفين براحة اليد.
+                    </li>
+
+                    <li>
+                        إذا لم يزل الانسداد، قدم خمس ضغطات بطنية
+                        فوق السرة وأسفل عظم الصدر، إلى الداخل والأعلى.
+                    </li>
+
+                    <li>
+                        كرر خمس ضربات ظهر وخمس ضغطات بطنية بالتناوب
+                        حتى يزول الانسداد أو يفقد الشخص وعيه.
+                    </li>
+
+                    <li>
+                        عند الحمل المتقدم أو تعذر إحاطة البطن،
+                        تستخدم ضغطات الصدر بدل الضغطات البطنية.
+                    </li>
+
+                    <li>
+                        إذا فقد الشخص الوعي، ساعده على الاستلقاء بأمان،
+                        واتصل بالطوارئ وابدأ الإنعاش المناسب وفق تعليماتهم.
+                    </li>
+
+                </ol>
+
+
+                <div class="warning">
+                    <strong>⚠️ مهم جدًا:</strong>
+
+                    هذه التعليمات للبالغين والأطفال فوق سنة فقط.
+                    لا تستخدم الضغطات البطنية للرضع دون سنة؛
+                    تختلف طريقة إسعافهم وتشمل خمس ضربات ظهر وخمس ضغطات صدرية.
+                    اطلب المساعدة الطبية فورًا.
+                </div>
+
+
+                <div class="info">
+                    لا تدخل أصابعك داخل فم المصاب للبحث عن جسم غير مرئي.
+                    أزل الجسم فقط إذا كان ظاهرًا ويمكن التقاطه بسهولة.
+                </div>
+
+
+                <div class="voice-panel">
+
+                    <h3>🔊 المساعد الصوتي</h3>
+
+                    <button
+                        class="btn"
+                        type="button"
+                        onclick="readGuide('choking')">
+
+                        ▶ قراءة التعليمات بصوت
+                    </button>
+
+                    <button
+                        class="btn btn-light"
+                        type="button"
+                        onclick="stopVoice()">
+
+                        ⏹ إيقاف الصوت
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- المؤقت الذكي -->
+
+        <section>
+
+            <div class="timer-card">
+
+                <h2>⏱️ المؤقت الذكي</h2>
+
+                <p style="color:#cbdfea;font-size:13px;margin-top:5px;">
+                    مؤقت دقيقتين لتذكيرك بإمكانية تبديل المسعف
+                    مع مواصلة الإنعاش دون تأخير.
+                </p>
+
+                <div class="timer-display" id="timerDisplay">
+                    02:00
+                </div>
+
+                <p class="timer-status" id="timerStatus" aria-live="polite">
+                    المؤقت جاهز
+                </p>
+
+                <div class="timer-controls">
+
+                    <button
+                        class="btn btn-green"
+                        onclick="startTimer()"
+                        type="button">
+
+                        ▶ بدء
+                    </button>
+
+                    <button
+                        class="btn btn-gray"
+                        onclick="pauseTimer()"
+                        type="button">
+
+                        ⏸ إيقاف مؤقت
+                    </button>
+
+                    <button
+                        class="btn btn-light"
+                        onclick="resetTimer()"
+                        type="button">
+
+                        ↻ إعادة الضبط
+                    </button>
+
+                </div>
+
+                <p class="timer-note">
+                    لا تنتظر انتهاء المؤقت لطلب المساعدة.
+                    لا توقف الإنعاش لمجرد انتهاء الدقيقتين.
+                </p>
+
+
+                <!-- إيقاع الضغطات -->
+
+                <div class="metronome">
+
+                    <h3>💓 إيقاع الضغطات الصدرية</h3>
+
+                    <p style="color:#d0e4f0;font-size:13px;">
+                        إيقاع مساعد بمعدل 110 نبضات تقريبًا في الدقيقة.
+                    </p>
+
+                    <div class="pulse" id="pulseVisual"></div>
+
+                    <button
+                        class="btn btn-green"
+                        id="metronomeButton"
+                        onclick="toggleMetronome()"
+                        type="button">
+
+                        ▶ تشغيل الإيقاع
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- فحص التنفس -->
+
+        <section>
+
+            <div class="breathing-card">
+
+                <h2>🫁 مؤقت فحص التنفس</h2>
+
+                <p>
+                    عند فحص التنفس الطبيعي، لا تتجاوز 10 ثوانٍ.
+                    إذا لم يكن الشخص يتنفس طبيعيًا، اتصل بالطوارئ
+                    وابدأ الإنعاش المناسب.
+                </p>
+
+                <button
+                    class="btn"
+                    type="button"
+                    onclick="startBreathingTimer()">
+
+                    ▶ بدء فحص 10 ثوانٍ
+                </button>
+
+                <button
+                    class="btn btn-light"
+                    type="button"
+                    onclick="stopBreathingTimer()">
+
+                    إيقاف
+                </button>
+
+                <div
+                    class="message"
+                    id="breathingStatus"
+                    aria-live="polite">
+
+                    جاهز لفحص التنفس.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- تذكير مهم -->
+
+        <section>
+
+            <div class="warning">
+
+                <strong>🚨 تذكير:</strong>
+
+                هذه الصفحة أداة مساعدة تعليمية وليست بديلًا
+                عن الاتصال بخدمات الطوارئ أو التدريب العملي المعتمد.
+                اتبع تعليمات موظف الطوارئ دائمًا.
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- تذييل الصفحة -->
+
+    <footer>
+
+        <h3>❤️ معًا ننقذ الحياة</h3>
+
+        <p>
+            معرفة • تدريب • إنقاذ
+        </p>
+
+        <p>
+            © <span id="year"></span> جميع الحقوق محفوظة
+        </p>
+
+        <p style="margin-top:12px;">
+            <a href="index.html" style="color:#bde7ff;">الصفحة الرئيسية</a>
+            |
+            <a href="courses.html" style="color:#bde7ff;">الدورات</a>
+            |
+            <a href="cases.html" style="color:#bde7ff;">دليل الحالات</a>
+            |
+            <a href="centers.html" style="color:#bde7ff;">مراكز الطوارئ</a>
+        </p>
+
+    </footer>
+
+
+    <script>
+
+        /* ===================================
+           تبديل الحالة الإسعافية
+        =================================== */
+
+        function showGuide(type) {
+
+            const cprGuide = document.getElementById("cprGuide");
+            const chokingGuide = document.getElementById("chokingGuide");
+
+            const cprButton = document.getElementById("cprButton");
+            const chokingButton = document.getElementById("chokingButton");
+
+            stopVoice();
+
+            if (type === "cpr") {
+
+                cprGuide.hidden = false;
+                chokingGuide.hidden = true;
+
+                cprButton.classList.add("active");
+                chokingButton.classList.remove("active");
+
+                cprButton.setAttribute("aria-pressed", "true");
+                chokingButton.setAttribute("aria-pressed", "false");
+
+            } else {
+
+                cprGuide.hidden = true;
+                chokingGuide.hidden = false;
+
+                chokingButton.classList.add("active");
+                cprButton.classList.remove("active");
+
+                chokingButton.setAttribute("aria-pressed", "true");
+                cprButton.setAttribute("aria-pressed", "false");
+
+            }
+
+        }
+
+
+        /* ===================================
+           المساعد الصوتي
+        =================================== */
+
+        function readGuide(type) {
+
+            if (!("speechSynthesis" in window)) {
+                alert("المتصفح لا يدعم ميزة القراءة الصوتية.");
+                return;
+            }
+
+            stopVoice();
+
+            const listId =
+                type === "cpr" ? "cprSteps" : "chokingSteps";
+
+            const steps = [
+                ...document.querySelectorAll("#" + listId + " li")
+            ];
+
+            const text = steps.map((step, index) => {
+                return "الخطوة " + (index + 1) + ". " + step.textContent.trim();
+            }).join(". ");
+
+            const speech = new SpeechSynthesisUtterance(text);
+
+            speech.lang = "ar";
+            speech.rate = 0.85;
+            speech.pitch = 1;
+            speech.volume = 1;
+
+            const voices = window.speechSynthesis.getVoices();
+
+            const arabicVoice = voices.find(voice =>
+                voice.lang.toLowerCase().startsWith("ar")
+            );
+
+            if (arabicVoice) {
+                speech.voice = arabicVoice;
+            }
+
+            window.speechSynthesis.speak(speech);
+
+        }
+
+
+        function stopVoice() {
+
+            if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+            }
+
+        }
+
+
+        /* ===================================
+           المؤقت الذكي: دقيقتان
+        =================================== */
+
+        let timerDuration = 120;
+        let timerRemaining = timerDuration;
+        let timerInterval = null;
+
+        const timerDisplay =
+            document.getElementById("timerDisplay");
+
+        const timerStatus =
+            document.getElementById("timerStatus");
+
+
+        function updateTimer() {
+
+            const minutes = Math.floor(timerRemaining / 60);
+            const seconds = timerRemaining % 60;
+
+            timerDisplay.textContent =
+                String(minutes).padStart(2, "0") +
+                ":" +
+                String(seconds).padStart(2, "0");
+
+        }
+
+
+        function startTimer() {
+
+            if (timerInterval !== null) {
+                return;
+            }
+
+            if (timerRemaining <= 0) {
+                timerRemaining = timerDuration;
+                updateTimer();
+            }
+
+            timerStatus.textContent =
+                "المؤقت يعمل، استمر وفق تعليمات الطوارئ.";
+
+            timerInterval = setInterval(() => {
+
+                timerRemaining--;
+                updateTimer();
+
+                if (timerRemaining <= 0) {
+
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+
+                    timerStatus.textContent =
+                        "انتهت الدقيقتان. بدّل المسعف إن توفر، وواصل الإنعاش.";
+
+                    if ("speechSynthesis" in window) {
+
+                        const message =
+                            new SpeechSynthesisUtterance(
+                                "انتهت الدقيقتان. واصل الإنعاش ولا تتوقف عن طلب المساعدة."
+                            );
+
+                        message.lang = "ar";
+                        window.speechSynthesis.speak(message);
+
+                    }
+
+                }
+
+            }, 1000);
+
+        }
+
+
+        function pauseTimer() {
+
+            if (timerInterval !== null) {
+
+                clearInterval(timerInterval);
+                timerInterval = null;
+
+                timerStatus.textContent =
+                    "تم إيقاف المؤقت مؤقتًا.";
+
+            }
+
+        }
+
+
+        function resetTimer() {
+
+            clearInterval(timerInterval);
+            timerInterval = null;
+
+            timerRemaining = timerDuration;
+
+            updateTimer();
+
+            timerStatus.textContent = "المؤقت جاهز.";
+
+        }
+
+
+        /* ===================================
+           إيقاع الضغطات الصدرية
+        =================================== */
+
+        let metronomeInterval = null;
+        let audioContext = null;
+
+        function playBeat() {
+
+            const pulse = document.getElementById("pulseVisual");
+
+            pulse.classList.remove("beat");
+
+            void pulse.offsetWidth;
+
+            pulse.classList.add("beat");
+
+            try {
+
+                const AudioContextClass =
+                    window.AudioContext || window.webkitAudioContext;
+
+                if (!AudioContextClass) {
+                    return;
+                }
+
+                if (!audioContext) {
+                    audioContext = new AudioContextClass();
+                }
+
+                if (audioContext.state === "suspended") {
+                    audioContext.resume();
+                }
+
+                const oscillator = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+
+                oscillator.type = "sine";
+                oscillator.frequency.value = 850;
+
+                gain.gain.setValueAtTime(
+                    0.12,
+                    audioContext.currentTime
+                );
+
+                gain.gain.exponentialRampToValueAtTime(
+                    0.001,
+                    audioContext.currentTime + 0.07
+                );
+
+                oscillator.connect(gain);
+                gain.connect(audioContext.destination);
+
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.08);
+
+            } catch (error) {
+                // تستمر النبضة المرئية حتى عند تعذر الصوت.
+            }
+
+        }
+
+
+        function toggleMetronome() {
+
+            const button =
+                document.getElementById("metronomeButton");
+
+            if (metronomeInterval !== null) {
+
+                clearInterval(metronomeInterval);
+                metronomeInterval = null;
+
+                button.textContent = "▶ تشغيل الإيقاع";
+
+                document.getElementById("pulseVisual")
+                    .classList.remove("beat");
+
+                return;
+
+            }
+
+            playBeat();
+
+            metronomeInterval =
+                setInterval(playBeat, 545);
+
+            button.textContent = "⏹ إيقاف الإيقاع";
+
+        }
+
+
+        /* ===================================
+           مؤقت فحص التنفس
+        =================================== */
+
+        let breathingInterval = null;
+
+        function startBreathingTimer() {
+
+            stopBreathingTimer();
+
+            const status =
+                document.getElementById("breathingStatus");
+
+            let seconds = 10;
+
+            status.textContent =
+                "الوقت المتبقي: " + seconds + " ثوانٍ.";
+
+            breathingInterval = setInterval(() => {
+
+                seconds--;
+
+                if (seconds <= 0) {
+
+                    stopBreathingTimer();
+
+                    status.textContent =
+                        "انتهى الفحص. إذا لم يكن الشخص يتنفس طبيعيًا، "
+                        + "اتصل بالطوارئ وابدأ الإنعاش.";
+
+                    return;
+
+                }
+
+                status.textContent =
+                    "الوقت المتبقي: " + seconds + " ثوانٍ.";
+
+            }, 1000);
+
+        }
+
+
+        function stopBreathingTimer() {
+
+            if (breathingInterval !== null) {
+
+                clearInterval(breathingInterval);
+                breathingInterval = null;
+
+            }
+
+        }
+
+
+        /* ===================================
+           السنة الحالية
+        =================================== */
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        /* إيقاف المؤقتات عند مغادرة الصفحة */
+
+        window.addEventListener("pagehide", () => {
+
+            clearInterval(timerInterval);
+            clearInterval(metronomeInterval);
+            clearInterval(breathingInterval);
+            stopVoice();
+
+        });
+
+    </script>
+
+</body>
+</html>

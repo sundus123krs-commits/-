@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>دليل الحالات الطبية | معًا ننقذ الحياة</title>
+
+    <style>
+        :root {
+            --blue: #075985;
+            --dark: #063b58;
+            --light: #eaf6ff;
+            --green: #15966a;
+            --light-green: #e9f8f1;
+            --red: #dc2626;
+            --light-red: #fff1f2;
+            --orange: #f59e0b;
+            --background: #f5faff;
+            --border: #dce8f2;
+            --text: #173653;
+            --muted: #718096;
+            --white: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input, select {
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(1150px, 92%);
+            margin: auto;
+        }
+
+        /* شريط التنقل */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,.97);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            min-height: 77px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            color: var(--blue);
+            font-size: 20px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            padding: 8px 11px;
+            border-radius: 9px;
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            background: var(--light);
+        }
+
+        nav a.active {
+            background: var(--blue);
+            color: white;
+        }
+
+        nav a.emergency {
+            background: var(--red);
+            color: white;
+        }
+
+        /* الأزرار */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--blue);
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(.95);
+        }
+
+        .btn-green {
+            background: var(--green);
+        }
+
+        .btn-red {
+            background: var(--red);
+        }
+
+        .btn-light {
+            background: var(--light);
+            color: var(--blue);
+            border: 1px solid var(--border);
+        }
+
+        .btn-gray {
+            background: #edf2f7;
+            color: var(--text);
+        }
+
+        /* البانر الرئيسي */
+
+        .hero {
+            margin-top: 28px;
+            padding: clamp(25px, 5vw, 50px);
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            align-items: center;
+            gap: 25px;
+            background: linear-gradient(120deg, white, #e3f4ff);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: 0 8px 25px #07598510;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 5px 13px;
+            margin-bottom: 14px;
+            background: var(--light-green);
+            color: var(--green);
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: clamp(29px, 4vw, 43px);
+            line-height: 1.5;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .hero-image {
+            min-height: 220px;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle, #d2f3e3, #d9efff);
+            border-radius: 35% 65% 55% 45%;
+            font-size: 115px;
+        }
+
+        /* الأقسام */
+
+        section {
+            padding: 32px 0;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            color: var(--dark);
+            font-size: clamp(23px, 3vw, 29px);
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* مربع البحث */
+
+        .search-panel {
+            padding: 22px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 7px 22px #07598509;
+        }
+
+        .search-row {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 10px;
+        }
+
+        .search-input {
+            min-width: 0;
+            padding: 13px 15px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fbfdff;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px #07598515;
+        }
+
+        /* التصنيفات */
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 18px;
+        }
+
+        .filter-btn {
+            padding: 8px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--text);
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--blue);
+        }
+
+        .filter-btn.active {
+            background: var(--blue);
+            color: white;
+            border-color: var(--blue);
+        }
+
+        .results-info {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        /* بطاقات الحالات */
+
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .case-card {
+            display: flex;
+            flex-direction: column;
+            padding: 22px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 5px 18px #07598508;
+            transition: .25s;
+        }
+
+        .case-card:hover {
+            transform: translateY(-5px);
+            border-color: #9bcce5;
+            box-shadow: 0 12px 25px #07598515;
+        }
+
+        .case-icon {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            font-size: 34px;
+            border-radius: 15px;
+            margin-bottom: 13px;
+        }
+
+        .icon-red {
+            background: #fff0f2;
+        }
+
+        .icon-blue {
+            background: #eaf5ff;
+        }
+
+        .icon-green {
+            background: #e9f8f1;
+        }
+
+        .icon-orange {
+            background: #fff2df;
+        }
+
+        .icon-purple {
+            background: #f2eaff;
+        }
+
+        .case-category {
+            display: inline-block;
+            width: fit-content;
+            padding: 3px 10px;
+            margin-bottom: 9px;
+            border-radius: 20px;
+            color: var(--blue);
+            background: var(--light);
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .case-card h3 {
+            color: var(--blue);
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .case-card p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 17px;
+            flex: 1;
+        }
+
+        .case-card .btn {
+            width: 100%;
+        }
+
+        /* لا توجد نتائج */
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 35px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            color: var(--muted);
+        }
+
+        .no-results .icon {
+            font-size: 45px;
+        }
+
+        /* تفاصيل الحالة */
+
+        .details-section {
+            display: none;
+        }
+
+        .details-section.visible {
+            display: block;
+        }
+
+        .detail-card {
+            padding: clamp(20px, 4vw, 32px);
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 21px;
+            box-shadow: 0 8px 25px #07598510;
+        }
+
+        .details-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 22px;
+        }
+
+        .details-header .case-icon {
+            width: 70px;
+            height: 70px;
+            min-width: 70px;
+            font-size: 40px;
+            margin: 0;
+        }
+
+        .details-header h2 {
+            color: var(--dark);
+            font-size: clamp(23px, 4vw, 31px);
+        }
+
+        .details-header p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
+        }
+
+        .detail-box {
+            padding: 21px;
+            background: #f8fbff;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .detail-box h3 {
+            font-size: 18px;
+            color: var(--blue);
+            margin-bottom: 13px;
+        }
+
+        .detail-box ul,
+        .detail-box ol {
+            padding-right: 22px;
+        }
+
+        .detail-box li {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .symptoms-box {
+            background: #f1f8ff;
+        }
+
+        .actions-box {
+            background: #effaf4;
+            border-color: #d0eedf;
+        }
+
+        .avoid-box {
+            background: #fff5f5;
+            border-color: #ffd8dc;
+        }
+
+        .avoid-box h3 {
+            color: #b91c1c;
+        }
+
+        .extra-box {
+            background: #f9f7ff;
+            border-color: #e7defe;
+        }
+
+        .extra-box h3 {
+            color: #7046ad;
+        }
+
+        .extra-box p {
+            font-size: 14px;
+        }
+
+        .warning {
+            padding: 18px;
+            margin-top: 20px;
+            border-right: 5px solid var(--red);
+            border-radius: 11px;
+            color: #991b1b;
+            background: var(--light-red);
+            font-size: 14px;
+        }
+
+        .reference-note {
+            padding: 16px;
+            margin-top: 17px;
+            border-right: 5px solid var(--blue);
+            border-radius: 10px;
+            background: var(--light);
+            font-size: 13px;
+        }
+
+        .detail-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        /* تنبيه الطوارئ */
+
+        .emergency-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding: 25px;
+            background: #fff0f2;
+            border: 1px solid #ffcbd2;
+            border-radius: 19px;
+        }
+
+        .emergency-banner h2 {
+            color: #b91c1c;
+            font-size: 23px;
+        }
+
+        .emergency-banner p {
+            color: #8b4450;
+            font-size: 13px;
+        }
+
+        /* المصادر */
+
+        .sources-box {
+            padding: 22px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .sources-box h3 {
+            color: var(--blue);
+            margin-bottom: 12px;
+        }
+
+        .sources-box li {
+            margin: 8px 0;
+            font-size: 13px;
+            color: var(--blue);
+        }
+
+        .sources-box a {
+            text-decoration: underline;
+        }
+
+        /* التذييل */
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 30px 12px;
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        footer p {
+            color: #cbdfea;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        footer a {
+            color: #bde7ff;
+        }
+
+        /* الهاتف */
+
+        @media(max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                min-height: 165px;
+                grid-row: 1;
+            }
+
+            .cases-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                justify-content: center;
+                padding: 12px 0;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 4px;
+            }
+
+            nav a {
+                font-size: 10px;
+                padding: 7px;
+            }
+
+            .cases-grid,
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-row {
+                grid-template-columns: 1fr;
+            }
+
+            .search-row button {
+                width: 100%;
+            }
+
+            .details-header {
+                align-items: flex-start;
+            }
+
+            .details-header .case-icon {
+                width: 55px;
+                height: 55px;
+                min-width: 55px;
+                font-size: 32px;
+            }
+
+            .case-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- شريط التنقل -->
+
+    <header>
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                ❤️ معًا ننقذ الحياة
+            </a>
+
+            <nav>
+
+                <a href="index.html">🏠 الرئيسية</a>
+
+                <a href="emergency.html" class="emergency">
+                    🚨 الطوارئ
+                </a>
+
+                <a href="courses.html">🎓 الدورات</a>
+
+                <a href="cases.html" class="active">
+                    📚 دليل الحالات
+                </a>
+
+                <a href="centers.html">🗺️ المراكز</a>
+
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <!-- المقدمة -->
+
+        <section>
+
+            <div class="hero">
+
+                <div>
+
+                    <span class="eyebrow">
+                        📚 الموسوعة الطبية للإسعافات الأولية
+                    </span>
+
+                    <h1>
+                        دليل الحالات الطبية<br>
+                        <span style="color:var(--green)">
+                            اعرف الأعراض وتعلّم التصرف الصحيح
+                        </span>
+                    </h1>
+
+                    <p>
+                        استكشف الحالات الطبية الشائعة، وتعرف على الأعراض
+                        وخطوات الإسعاف الأولي والتحذيرات المهمة
+                        من خلال دليل بسيط وسهل الاستخدام.
+                    </p>
+
+                    <a href="#caseLibrary" class="btn">
+                        استكشف الحالات ←
+                    </a>
+
+                </div>
+
+                <div class="hero-image">
+                    🩺
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- البحث والتصنيفات -->
+
+        <section id="caseLibrary">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>🔎 ابحث عن الحالة الطبية</h2>
+
+                    <p>
+                        اكتب اسم الحالة أو العرض أو اختر التصنيف الطبي المناسب.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="search-panel">
+
+                <form id="searchForm">
+
+                    <div class="search-row">
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            class="search-input"
+                            placeholder="مثال: نزيف، ألم الصدر، حروق، اختناق..."
+                            aria-label="ابحث عن حالة طبية"
+                        >
+
+                        <button class="btn" type="submit">
+                            🔍 بحث
+                        </button>
+
+                        <button
+                            class="btn btn-light"
+                            type="button"
+                            id="resetButton">
+
+                            إعادة ضبط
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <!-- تصنيفات الحالات -->
+
+                <div class="filters">
+
+                    <button
+                        class="filter-btn active"
+                        data-category="all"
+                        type="button">
+
+                        جميع الحالات
+
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-category="heart"
+                        type="button">
+
+                        ❤️ القلب والتنفس
+
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-category="injuries"
+                        type="button">
+
+                        🩹 الإصابات والجروح
+
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-category="burns"
+                        type="button">
+
+                        🔥 الحروق
+
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-category="neurology"
+                        type="button">
+
+                        🧠 الأعصاب والوعي
+
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-category="other"
+                        type="button">
+
+                        ⚠️ حالات أخرى
+
+                    </button>
+
+                </div>
+
+                <div class="results-info" id="resultsCount" aria-live="polite">
+                    عدد الحالات: 10
+                </div>
+
+            </div>
+
+
+            <!-- بطاقات الحالات -->
+
+            <div class="cases-grid" id="casesGrid"></div>
+
+
+            <!-- لا توجد نتائج -->
+
+            <div class="no-results" id="noResults">
+
+                <div class="icon">🔎</div>
+
+                <h3>لم نعثر على حالة مطابقة</h3>
+
+                <p>جرّب البحث بكلمة أخرى أو اختر تصنيفًا مختلفًا.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- تفاصيل الحالة -->
+
+        <section id="detailsSection" class="details-section">
+
+            <div class="detail-card">
+
+                <div class="details-header">
+
+                    <div class="case-icon icon-blue" id="detailIcon">
+                        🩺
+                    </div>
+
+                    <div>
+                        <h2 id="detailTitle"></h2>
+                        <p id="detailSummary"></p>
+                    </div>
+
+                </div>
+
+
+                <div class="detail-grid">
+
+                    <!-- الأعراض -->
+
+                    <div class="detail-box symptoms-box">
+
+                        <h3>🔍 الأعراض والعلامات</h3>
+
+                        <ul id="detailSymptoms"></ul>
+
+                    </div>
+
+
+                    <!-- ماذا تفعل -->
+
+                    <div class="detail-box actions-box">
+
+                        <h3>✅ ماذا تفعل؟</h3>
+
+                        <ol id="detailActions"></ol>
+
+                    </div>
+
+
+                    <!-- التحذيرات -->
+
+                    <div class="detail-box avoid-box">
+
+                        <h3>⚠️ ما الذي يجب تجنبه؟</h3>
+
+                        <ul id="detailAvoid"></ul>
+
+                    </div>
+
+
+                    <!-- معلومات إضافية -->
+
+                    <div class="detail-box extra-box">
+
+                        <h3>📌 معلومات إضافية</h3>
+
+                        <p id="detailExtra"></p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- تحذير طبي -->
+
+                <div class="warning">
+
+                    <strong>🚨 تنبيه مهم:</strong>
+
+                    إذا كانت الحالة خطيرة أو مهددة للحياة،
+                    اتصل بخدمات الطوارئ المحلية فورًا.
+                    لا تؤخر طلب المساعدة الطبية من أجل قراءة الدليل.
+
+                </div>
+
+
+                <div class="reference-note">
+
+                    <strong>ملاحظة:</strong>
+
+                    هذه معلومات توعوية عامة وليست تشخيصًا طبيًا.
+                    يجب مراجعة الإرشادات وتحديثها من مختصي الإسعافات الأولية
+                    قبل نشر الموقع للاستخدام العام.
+
+                </div>
+
+
+                <!-- أزرار التنقل -->
+
+                <div class="detail-actions">
+
+                    <a href="emergency.html" class="btn btn-red">
+                        🚨 وضع الطوارئ الفوري
+                    </a>
+
+                    <button
+                        class="btn btn-light"
+                        id="backButton"
+                        type="button">
+
+                        ← العودة إلى الحالات
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- دعوة للطوارئ -->
+
+        <section>
+
+            <div class="emergency-banner">
+
+                <div>
+
+                    <h2>🚨 هل تواجه حالة إسعافية الآن؟</h2>
+
+                    <p>
+                        لا تكتفِ بقراءة المعلومات.
+                        اتصل بالطوارئ واتبع تعليمات المختصين.
+                    </p>
+
+                </div>
+
+                <a href="emergency.html" class="btn btn-red">
+                    الانتقال إلى الطوارئ ←
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- المصادر الطبية -->
+
+        <section>
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>📖 المصادر الطبية</h2>
+
+                    <p>
+                        مصادر موثوقة للتعرف على الإسعافات الأولية.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="sources-box">
+
+                <h3>مصادر للمراجعة والتعلم</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="https://www.redcross.org/take-a-class/resources/learn-first-aid"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            الصليب الأحمر الأمريكي – دليل الحالات الطبية
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.redcross.org/take-a-class/first-aid/performing-first-aid/first-aid-steps"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            خطوات الإسعافات الأولية
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            جمعية القلب الأمريكية – إرشادات الإنعاش القلبي الرئوي
+
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- التذييل -->
+
+    <footer>
+
+        <div class="container">
+
+            <h3>❤️ معًا ننقذ الحياة</h3>
+
+            <p>معرفة • تدريب • إنقاذ</p>
+
+            <p>
+                التثقيف الصحي لا يغني عن التدريب العملي أو الاستشارة الطبية.
+            </p>
+
+            <p style="margin-top:14px;">
+
+                <a href="index.html">الرئيسية</a> |
+
+                <a href="emergency.html">الطوارئ</a> |
+
+                <a href="courses.html">الدورات</a> |
+
+                <a href="centers.html">مراكز الطوارئ</a>
+
+            </p>
+
+            <p>
+                © <span id="year"></span> جميع الحقوق محفوظة
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script>
+
+        /* =====================================
+           بيانات الحالات الطبية
+        ===================================== */
+
+        const medicalCases = [
+
+            {
+                id: "heart",
+                title: "النوبة القلبية",
+                icon: "❤️",
+                style: "icon-red",
+                category: "heart",
+                categoryName: "القلب والتنفس",
+                summary: "تعرف على علامات النوبة القلبية وأهمية طلب المساعدة العاجلة.",
+                keywords: "قلب جلطة قلبية ألم الصدر تعرق غثيان",
+
+                symptoms: [
+                    "ألم أو ضغط أو ثقل في الصدر.",
+                    "قد يمتد الألم إلى الذراع أو الكتف أو الظهر أو الفك.",
+                    "ضيق التنفس والتعرق والغثيان أو الدوار.",
+                    "قد تكون الأعراض مختلفة أو أقل وضوحًا لدى بعض الأشخاص."
+                ],
+
+                actions: [
+                    "اتصل بالطوارئ فور الاشتباه بالنوبة القلبية.",
+                    "أوقف النشاط وساعد المصاب على الراحة في وضع مريح.",
+                    "ابقَ معه وراقب استجابته وتنفسه.",
+                    "اتبع تعليمات موظف الطوارئ بشأن الأدوية والإسعافات المناسبة.",
+                    "إذا فقد المصاب الاستجابة ولم يتنفس طبيعيًا، ابدأ الإنعاش المناسب واستخدم جهاز إزالة الرجفان إن توفر."
+                ],
+
+                avoid: [
+                    "لا تنتظر زوال الألم قبل طلب المساعدة.",
+                    "لا تدع المصاب يقود السيارة بنفسه.",
+                    "لا تعطِ أدوية من تلقاء نفسك دون توجيه مختص."
+                ],
+
+                extra: "النوبة القلبية حالة طبية خطيرة. سرعة الاتصال بالطوارئ مهمة حتى لو خف الألم أو كانت الأعراض غير معتادة."
+            },
+
+            {
+                id: "stroke",
+                title: "السكتة الدماغية",
+                icon: "🧠",
+                style: "icon-purple",
+                category: "neurology",
+                categoryName: "الأعصاب والوعي",
+                summary: "تعرف على الأعراض المفاجئة للسكتة الدماغية ولا تؤخر طلب الطوارئ.",
+                keywords: "سكتة دماغية جلطة الدماغ الوجه الكلام الذراع تنميل",
+
+                symptoms: [
+                    "تدلّي أحد جانبي الوجه.",
+                    "ضعف أو خدر مفاجئ في الذراع أو جانب من الجسم.",
+                    "صعوبة مفاجئة في الكلام أو فهم الكلمات.",
+                    "اضطراب مفاجئ في الرؤية أو التوازن أو صداع شديد غير معتاد."
+                ],
+
+                actions: [
+                    "اتصل بالطوارئ فورًا.",
+                    "لاحظ وقت بداية الأعراض أو آخر وقت كان فيه المصاب طبيعيًا.",
+                    "ابقَ مع المصاب وراقب تنفسه واستجابته.",
+                    "لا تعطِ المصاب طعامًا أو شرابًا.",
+                    "إذا توقف التنفس الطبيعي، اتبع تعليمات الطوارئ بشأن الإنعاش."
+                ],
+
+                avoid: [
+                    "لا تنتظر تحسن الأعراض.",
+                    "لا تعطِ أدوية أو طعامًا أو شرابًا عن طريق الفم.",
+                    "لا تؤخر وصول المصاب إلى الرعاية الطبية."
+                ],
+
+                extra: "يمكن تذكر علامات السكتة باستخدام قاعدة FAST: الوجه، الذراع، الكلام، والوقت. سجّل وقت ظهور الأعراض."
+            },
+
+            {
+                id: "burns",
+                title: "الحروق",
+                icon: "🔥",
+                style: "icon-orange",
+                category: "burns",
+                categoryName: "الحروق",
+                summary: "تعرف على الخطوات الأولية الصحيحة لعلاج الحروق الحرارية.",
+                keywords: "حرق حروق نار ماء ساخن زيت حرارة معجون الأسنان",
+
+                symptoms: [
+                    "ألم واحمرار في الجلد.",
+                    "تورم أو ظهور فقاعات.",
+                    "قد يبدو الحرق العميق أبيض أو داكنًا أو متفحمًا.",
+                    "قد تترافق الحروق الخطيرة مع صعوبة في التنفس."
+                ],
+
+                actions: [
+                    "أبعد المصاب عن مصدر الحرارة إذا كان ذلك آمنًا.",
+                    "برّد الحرق بماء جارٍ بارد أو فاتر لمدة 20 دقيقة.",
+                    "انزع المجوهرات والملابس القريبة إذا لم تكن ملتصقة بالجلد.",
+                    "غطِّ الحرق بعد التبريد بضمادة نظيفة غير لاصقة وبشكل فضفاض.",
+                    "اطلب المساعدة الطبية العاجلة للحروق الكبيرة أو العميقة أو الكهربائية أو الكيميائية."
+                ],
+
+                avoid: [
+                    "لا تضع الثلج مباشرة على الحرق.",
+                    "لا تستخدم معجون الأسنان أو الزبدة أو الزيوت.",
+                    "لا تفقأ الفقاعات.",
+                    "لا تنزع الملابس الملتصقة بالجلد."
+                ],
+
+                extra: "الحروق التي تشمل الوجه أو اليدين أو القدمين أو الأعضاء التناسلية، أو يصاحبها استنشاق دخان، تحتاج إلى تقييم طبي عاجل."
+            },
+
+            {
+                id: "bleeding",
+                title: "النزيف والجروح",
+                icon: "🩸",
+                style: "icon-red",
+                category: "injuries",
+                categoryName: "الإصابات والجروح",
+                summary: "تعرف على التعامل الأولي مع النزيف الخارجي والجروح.",
+                keywords: "نزيف دم جرح قطع إصابة فقدان الدم",
+
+                symptoms: [
+                    "خروج الدم من الجرح.",
+                    "نزيف مستمر أو غزير.",
+                    "شحوب أو دوخة أو ضعف قد يشير إلى فقدان دم خطير.",
+                    "وجود جرح عميق أو جسم مغروس."
+                ],
+
+                actions: [
+                    "تأكد من سلامة المكان واستخدم القفازات إن توفرت.",
+                    "اضغط مباشرة على الجرح بضمادة أو قطعة قماش نظيفة.",
+                    "استمر في الضغط واطلب الطوارئ عند النزيف الشديد.",
+                    "إذا كان هناك جسم مغروس، اضغط حوله دون الضغط عليه.",
+                    "استخدم عاصبة تجارية للنزيف المهدد للحياة في الأطراف إذا كنت مدربًا أو وفق توجيهات الطوارئ."
+                ],
+
+                avoid: [
+                    "لا تنزع جسمًا مغروسًا بعمق داخل الجرح.",
+                    "لا ترفع الضمادة مرارًا لفحص الجرح.",
+                    "لا تؤخر طلب المساعدة عند النزيف الغزير."
+                ],
+
+                extra: "استمر في الضغط المباشر إلى حين وصول المساعدة أو تلقي تعليمات مختلفة من موظف الطوارئ."
+            },
+
+            {
+                id: "fractures",
+                title: "الكسور وإصابات العظام",
+                icon: "🦴",
+                style: "icon-blue",
+                category: "injuries",
+                categoryName: "الإصابات والجروح",
+                summary: "تعرف على علامات الكسور وكيفية حماية الجزء المصاب.",
+                keywords: "كسر كسور عظام طرف مكسور إصابة",
+
+                symptoms: [
+                    "ألم وتورم في المنطقة المصابة.",
+                    "صعوبة تحريك الطرف أو استخدامه.",
+                    "كدمات أو تشوه غير طبيعي.",
+                    "وجود جرح مع احتمال ظهور العظم."
+                ],
+
+                actions: [
+                    "تأكد من سلامة المكان.",
+                    "شجّع المصاب على عدم الحركة.",
+                    "ادعم الجزء المصاب في الوضع الذي وجدته عليه.",
+                    "غطِّ الجرح بضمادة نظيفة دون الضغط على العظم الظاهر.",
+                    "اطلب المساعدة الطبية، واتصل بالطوارئ عند الإصابة الخطيرة."
+                ],
+
+                avoid: [
+                    "لا تحاول إعادة العظم إلى مكانه.",
+                    "لا تحرك الطرف المصاب بالقوة.",
+                    "لا تدفع العظم الظاهر إلى داخل الجرح."
+                ],
+
+                extra: "قد يصعب التمييز بين الكسر والالتواء من الأعراض وحدها. تعامل مع الإصابة على أنها كسر عند الشك."
+            },
+
+            {
+                id: "fainting",
+                title: "الإغماء وفقدان الوعي",
+                icon: "🧑‍⚕️",
+                style: "icon-green",
+                category: "neurology",
+                categoryName: "الأعصاب والوعي",
+                summary: "تعلم كيفية التصرف عند انهيار شخص أو فقدانه الوعي.",
+                keywords: "إغماء فقدان الوعي دوخة انهيار دوار",
+
+                symptoms: [
+                    "سقوط مفاجئ أو عدم استجابة.",
+                    "دوار أو تعرق أو شحوب قبل الإغماء.",
+                    "قد يستعيد الشخص وعيه سريعًا.",
+                    "عدم الاستجابة أو التنفس غير الطبيعي علامة طارئة."
+                ],
+
+                actions: [
+                    "تأكد من سلامة المكان وافحص استجابة المصاب وتنفسه.",
+                    "إذا لم يستجب أو لم يتنفس طبيعيًا، اتصل بالطوارئ وابدأ الإنعاش المناسب.",
+                    "إذا كان فاقد الوعي لكنه يتنفس طبيعيًا، اتبع تعليمات موظف الطوارئ بشأن وضعية الإفاقة.",
+                    "إذا استعاد وعيه، ساعده على الراحة وراقب حالته.",
+                    "اطلب تقييمًا طبيًا عند الإغماء غير المفسر أو المترافق مع ألم الصدر أو إصابة."
+                ],
+
+                avoid: [
+                    "لا تعطِ فاقد الوعي طعامًا أو شرابًا.",
+                    "لا تصفع المصاب ولا ترش الماء على وجهه.",
+                    "لا تتركه وحده وهو غير مستقر."
+                ],
+
+                extra: "اتصل بالطوارئ إذا لم يستعد المصاب وعيه بسرعة أو ظهرت صعوبة تنفس أو أعراض قلبية أو حدثت إصابة."
+            },
+
+            {
+                id: "choking",
+                title: "الاختناق",
+                icon: "🫁",
+                style: "icon-green",
+                category: "heart",
+                categoryName: "القلب والتنفس",
+                summary: "علامات انسداد مجرى التنفس وطرق طلب المساعدة.",
+                keywords: "اختناق شرقة طعام انسداد التنفس هيمليك",
+
+                symptoms: [
+                    "عدم القدرة على الكلام أو التنفس أو السعال بفعالية.",
+                    "إمساك الرقبة باليدين.",
+                    "تغير لون الشفتين أو الجلد إلى الأزرق أو الرمادي.",
+                    "قد يفقد المصاب الوعي إذا استمر الانسداد."
+                ],
+
+                actions: [
+                    "إذا كان المصاب يسعل بقوة، شجعه على السعال وراقبه.",
+                    "إذا كان الاختناق شديدًا، اتصل بالطوارئ فورًا.",
+                    "للبالغ الواعي والطفل فوق سنة: خمس ضربات ظهر تتبعها خمس ضغطات بطنية، وتكرر بالتناوب.",
+                    "للحامل المتقدمة أو عند تعذر إحاطة البطن، تستخدم ضغطات الصدر وفق التدريب المعتمد.",
+                    "إذا فقد الشخص الوعي، ابدأ الإنعاش المناسب وفق تعليمات موظف الطوارئ."
+                ],
+
+                avoid: [
+                    "لا تدخل أصابعك عشوائيًا في الفم.",
+                    "لا تستخدم ضغطات البطن للرضع دون سنة.",
+                    "لا تؤخر طلب المساعدة عند الاختناق الشديد."
+                ],
+
+                extra: "تختلف طريقة إسعاف الرضع عن البالغين. تحتاج هذه المهارات إلى تدريب عملي مناسب للعمر."
+            },
+
+            {
+                id: "cpr",
+                title: "توقف القلب والإنعاش القلبي الرئوي",
+                icon: "💓",
+                style: "icon-red",
+                category: "heart",
+                categoryName: "القلب والتنفس",
+                summary: "المبادئ الأساسية للإنعاش عند عدم الاستجابة وعدم وجود تنفس طبيعي.",
+                keywords: "إنعاش قلبي رئوي قلب CPR توقف القلب AED",
+
+                symptoms: [
+                    "عدم استجابة الشخص عند مناداته ولمس كتفيه.",
+                    "عدم وجود تنفس طبيعي أو وجود لهاث متقطع فقط.",
+                    "انهيار مفاجئ."
+                ],
+
+                actions: [
+                    "تأكد من سلامة المكان.",
+                    "تحقق من الاستجابة والتنفس الطبيعي بسرعة، ولا تتجاوز 10 ثوانٍ.",
+                    "اتصل بالطوارئ واطلب جهاز إزالة الرجفان الآلي AED.",
+                    "ابدأ الضغطات الصدرية للبالغ بسرعة 100 إلى 120 ضغطة في الدقيقة وبعمق نحو 5 إلى 6 سم.",
+                    "إذا كنت مدربًا وقادرًا، استخدم 30 ضغطة ونفسين. اتبع تعليمات موظف الطوارئ.",
+                    "شغّل جهاز إزالة الرجفان عند توفره واتبع التعليمات الصوتية."
+                ],
+
+                avoid: [
+                    "لا تؤخر الاتصال بالطوارئ.",
+                    "لا تضيع الوقت في البحث عن النبض إذا لم تكن مدربًا.",
+                    "لا توقف الضغطات دون داعٍ."
+                ],
+
+                extra: "هذه الخطوات للبالغين. تختلف تعليمات الإنعاش للأطفال والرضع. التدريب العملي مهم لتعلم المهارات بطريقة صحيحة."
+            },
+
+            {
+                id: "seizure",
+                title: "النوبات التشنجية",
+                icon: "🧠",
+                style: "icon-purple",
+                category: "neurology",
+                categoryName: "الأعصاب والوعي",
+                summary: "تعرف على كيفية حماية الشخص أثناء التشنجات.",
+                keywords: "تشنج صرع نوبة صرعية رجفة فقدان الوعي",
+
+                symptoms: [
+                    "حركات لا إرادية متكررة في الأطراف.",
+                    "فقدان مؤقت للاستجابة أو الوعي.",
+                    "قد يشعر الشخص بالنعاس أو الارتباك بعد النوبة.",
+                    "قد تحدث صعوبة في التنفس."
+                ],
+
+                actions: [
+                    "أبعد الأشياء الحادة والخطرة من حول الشخص.",
+                    "ضع شيئًا لينًا تحت رأسه إذا أمكن.",
+                    "احسب مدة النوبة وراقب تنفسه.",
+                    "بعد توقف التشنجات، ساعده على الاستلقاء على جانبه إذا كان ذلك آمنًا.",
+                    "اتصل بالطوارئ إذا استمرت النوبة خمس دقائق أو أكثر أو تكررت دون استعادة الوعي أو كانت النوبة الأولى."
+                ],
+
+                avoid: [
+                    "لا تثبت أطراف المصاب بالقوة.",
+                    "لا تضع أي شيء في فمه.",
+                    "لا تعطِ طعامًا أو شرابًا قبل استعادة الوعي الكامل."
+                ],
+
+                extra: "ابقَ مع الشخص واطلب المساعدة عند وجود إصابة أو صعوبة تنفس أو نوبة طويلة أو متكررة."
+            },
+
+            {
+                id: "allergy",
+                title: "الحساسية الشديدة",
+                icon: "⚠️",
+                style: "icon-orange",
+                category: "other",
+                categoryName: "حالات أخرى",
+                summary: "الحساسية الشديدة قد تؤدي إلى صعوبة التنفس وتحتاج إلى تدخل عاجل.",
+                keywords: "حساسية تأق تورم الوجه لسعة حشرة طفح تنفس",
+
+                symptoms: [
+                    "تورم مفاجئ في اللسان أو الشفتين أو الحلق.",
+                    "صعوبة التنفس أو الصفير.",
+                    "طفح جلدي منتشر أو حكة مع أعراض أخرى.",
+                    "دوار شديد أو انهيار."
+                ],
+
+                actions: [
+                    "اتصل بالطوارئ فور الاشتباه بحساسية شديدة.",
+                    "إذا كان لدى الشخص قلم إبينفرين موصوف له، ساعده على استخدامه وفق التعليمات.",
+                    "ساعد المصاب على اتخاذ وضع مريح ولا تجعله يقف أو يمشي.",
+                    "راقب التنفس والاستجابة.",
+                    "اتبع تعليمات موظف الطوارئ حتى وصول المساعدة."
+                ],
+
+                avoid: [
+                    "لا تنتظر تحسن الأعراض من تلقاء نفسها.",
+                    "لا تعتمد على مضادات الحساسية وحدها عند وجود صعوبة التنفس.",
+                    "لا تجعل المصاب يقف أو يمشي."
+                ],
+
+                extra: "حتى إذا تحسنت الأعراض بعد استخدام الإبينفرين، يحتاج المصاب إلى تقييم طبي عاجل."
+            },
+
+            {
+                id: "poisoning",
+                title: "التسمم والتعرض للمواد الضارة",
+                icon: "☠️",
+                style: "icon-purple",
+                category: "other",
+                categoryName: "حالات أخرى",
+                summary: "التصرف الأولي عند ابتلاع دواء أو مادة كيميائية ضارة.",
+                keywords: "تسمم سموم منظفات أدوية مواد كيميائية ابتلاع",
+
+                symptoms: [
+                    "غثيان أو قيء أو ألم في البطن.",
+                    "نعاس غير طبيعي أو ارتباك.",
+                    "صعوبة التنفس أو تشنجات في الحالات الخطيرة.",
+                    "قد لا تظهر أعراض مباشرة."
+                ],
+
+                actions: [
+                    "أبعد الشخص عن مصدر المادة إذا كان ذلك آمنًا.",
+                    "اتصل بالطوارئ أو بمركز السموم للحصول على توجيه مختص.",
+                    "احتفظ بعبوة المادة أو اسمها والوقت التقريبي للتعرض.",
+                    "اتبع تعليمات المختص بشأن التعرض للجلد أو العين.",
+                    "راقب التنفس والاستجابة ولا تترك الشخص وحده."
+                ],
+
+                avoid: [
+                    "لا تحاول تحفيز القيء.",
+                    "لا تعطِ الحليب أو الطعام أو أي مادة لمعادلة السم دون توجيه مختص.",
+                    "لا تدخل منطقة تحتوي على غازات خطرة دون حماية مناسبة."
+                ],
+
+                extra: "تختلف الاستجابة بحسب المادة وطريقة التعرض. لا تنتظر ظهور الأعراض قبل طلب المشورة المختصة."
+            }
+
+        ];
+
+
+        /* =====================================
+           عرض بطاقات الحالات
+        ===================================== */
+
+        const grid = document.getElementById("casesGrid");
+
+        const searchInput = document.getElementById("searchInput");
+
+        const resultsCount = document.getElementById("resultsCount");
+
+        const noResults = document.getElementById("noResults");
+
+        const detailsSection =
+            document.getElementById("detailsSection");
+
+        let currentCategory = "all";
+
+        let filteredCases = [...medicalCases];
+
+
+        function renderCases(cases) {
+
+            grid.innerHTML = "";
+
+            cases.forEach(item => {
+
+                const card = document.createElement("article");
+
+                card.className = "case-card";
+
+
+                const icon = document.createElement("div");
+
+                icon.className = "case-icon " + item.style;
+
+                icon.textContent = item.icon;
+
+
+                const category = document.createElement("span");
+
+                category.className = "case-category";
+
+                category.textContent = item.categoryName;
+
+
+                const title = document.createElement("h3");
+
+                title.textContent = item.title;
+
+
+                const description = document.createElement("p");
+
+                description.textContent = item.summary;
+
+
+                const button = document.createElement("button");
+
+                button.className = "btn";
+
+                button.type = "button";
+
+                button.textContent = "عرض التفاصيل ←";
+
+                button.addEventListener("click", function() {
+
+                    openDetails(item.id);
+
+                });
+
+
+                card.append(
+                    icon,
+                    category,
+                    title,
+                    description,
+                    button
+                );
+
+
+                grid.appendChild(card);
+
+            });
+
+
+            resultsCount.textContent =
+                "عدد الحالات المعروضة: " + cases.length;
+
+
+            noResults.style.display =
+                cases.length === 0 ? "block" : "none";
+
+        }
+
+
+        /* =====================================
+           البحث في الحالات
+        ===================================== */
+
+        function filterCases() {
+
+            const query = searchInput.value.trim().toLowerCase();
+
+
+            filteredCases = medicalCases.filter(item => {
+
+                const searchableText = [
+
+                    item.title,
+                    item.summary,
+                    item.keywords,
+                    item.categoryName,
+                    ...item.symptoms,
+                    ...item.actions,
+                    ...item.avoid
+
+                ].join(" ").toLowerCase();
+
+
+                const matchesText =
+                    searchableText.includes(query);
+
+
+                const matchesCategory =
+                    currentCategory === "all" ||
+                    item.category === currentCategory;
+
+
+                return matchesText && matchesCategory;
+
+            });
+
+
+            renderCases(filteredCases);
+
+        }
+
+
+        document.getElementById("searchForm").addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+                filterCases();
+
+                document.getElementById("caseLibrary").scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            }
+        );
+
+
+        searchInput.addEventListener("input", filterCases);
+
+
+        /* =====================================
+           أزرار التصنيفات
+        ===================================== */
+
+        document.querySelectorAll(".filter-btn").forEach(button => {
+
+            button.addEventListener("click", function() {
+
+                document.querySelectorAll(".filter-btn").forEach(item => {
+
+                    item.classList.remove("active");
+
+                });
+
+
+                this.classList.add("active");
+
+                currentCategory = this.dataset.category;
+
+                filterCases();
+
+            });
+
+        });
+
+
+        /* =====================================
+           إعادة ضبط البحث
+        ===================================== */
+
+        document.getElementById("resetButton").addEventListener(
+            "click",
+            function() {
+
+                searchInput.value = "";
+
+                currentCategory = "all";
+
+                document.querySelectorAll(".filter-btn").forEach(button => {
+
+                    button.classList.toggle(
+                        "active",
+                        button.dataset.category === "all"
+                    );
+
+                });
+
+                filterCases();
+
+            }
+        );
+
+
+        /* =====================================
+           تعبئة قائمة الأعراض والخطوات
+        ===================================== */
+
+        function fillList(id, items) {
+
+            const list = document.getElementById(id);
+
+            list.innerHTML = "";
+
+            items.forEach(text => {
+
+                const li = document.createElement("li");
+
+                li.textContent = text;
+
+                list.appendChild(li);
+
+            });
+
+        }
+
+
+        /* =====================================
+           عرض تفاصيل الحالة
+        ===================================== */
+
+        function openDetails(caseId) {
+
+            const item = medicalCases.find(
+                medicalCase => medicalCase.id === caseId
+            );
+
+            if (!item) {
+                return;
+            }
+
+
+            const icon = document.getElementById("detailIcon");
+
+            icon.className = "case-icon " + item.style;
+
+            icon.textContent = item.icon;
+
+
+            document.getElementById("detailTitle").textContent =
+                item.title;
+
+
+            document.getElementById("detailSummary").textContent =
+                item.summary;
+
+
+            fillList("detailSymptoms", item.symptoms);
+
+            fillList("detailActions", item.actions);
+
+            fillList("detailAvoid", item.avoid);
+
+
+            document.getElementById("detailExtra").textContent =
+                item.extra;
+
+
+            detailsSection.classList.add("visible");
+
+
+            detailsSection.scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "start"
+
+            });
+
+        }
+
+
+        /* =====================================
+           العودة إلى قائمة الحالات
+        ===================================== */
+
+        document.getElementById("backButton").addEventListener(
+            "click",
+            function() {
+
+                detailsSection.classList.remove("visible");
+
+                document.getElementById("caseLibrary").scrollIntoView({
+
+                    behavior: "smooth"
+
+                });
+
+            }
+        );
+
+
+        /* =====================================
+           تهيئة الصفحة
+        ===================================== */
+
+        renderCases(medicalCases);
+
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+</html>

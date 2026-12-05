@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>معًا ننقذ الحياة | الصفحة الرئيسية</title>
+
+    <style>
+        :root {
+            --blue: #075985;
+            --dark-blue: #063b58;
+            --light-blue: #eaf6ff;
+            --green: #15966a;
+            --light-green: #e9f8f1;
+            --red: #e11d48;
+            --text: #173653;
+            --muted: #718096;
+            --background: #f5faff;
+            --border: #dce8f2;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input {
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(1150px, 92%);
+            margin: auto;
+        }
+
+        /* شريط التنقل */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.97);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--blue);
+            font-size: 20px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--green), var(--blue));
+            color: white;
+            border-radius: 14px;
+            font-size: 25px;
+        }
+
+        .logo small {
+            display: block;
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: normal;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        nav a {
+            font-size: 13px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--green);
+        }
+
+        .nav-emergency {
+            background: var(--red);
+            color: white !important;
+            padding: 9px 13px;
+            border-radius: 9px;
+        }
+
+        .menu-button {
+            display: none;
+            background: var(--light-blue);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 8px 12px;
+            color: var(--blue);
+            font-size: 20px;
+        }
+
+        /* الأزرار */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 18px;
+            background: var(--blue);
+            color: white;
+            border: 0;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(.94);
+        }
+
+        .btn-green {
+            background: var(--green);
+        }
+
+        .btn-red {
+            background: var(--red);
+        }
+
+        .btn-light {
+            background: var(--light-blue);
+            color: var(--blue);
+            border: 1px solid var(--border);
+        }
+
+        /* الواجهة الرئيسية */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            align-items: center;
+            gap: 30px;
+            margin-top: 28px;
+            background: linear-gradient(120deg, white, #e2f3ff);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px #07598510;
+        }
+
+        .hero-content {
+            padding: clamp(25px, 5vw, 55px);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 5px 13px;
+            color: var(--green);
+            background: var(--light-green);
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(31px, 4vw, 47px);
+            color: var(--dark-blue);
+            line-height: 1.45;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: var(--green);
+        }
+
+        .hero-content > p {
+            color: var(--muted);
+            margin-bottom: 23px;
+            max-width: 550px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 11px;
+        }
+
+        .hero-image {
+            min-height: 390px;
+            background: linear-gradient(145deg, #d5efff, #b7e5da);
+            display: grid;
+            place-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image::before,
+        .hero-image::after {
+            content: "";
+            position: absolute;
+            border: 1px solid #ffffffa0;
+            border-radius: 50%;
+            width: 260px;
+            height: 260px;
+        }
+
+        .hero-image::after {
+            width: 350px;
+            height: 350px;
+        }
+
+        .medical-heart {
+            position: relative;
+            z-index: 1;
+            width: 225px;
+            height: 225px;
+            border-radius: 42% 58% 48% 52%;
+            background: white;
+            display: grid;
+            place-items: center;
+            font-size: 110px;
+            box-shadow: 0 20px 45px #07598520;
+        }
+
+        .floating-card {
+            position: absolute;
+            z-index: 2;
+            background: white;
+            padding: 11px 15px;
+            border-radius: 13px;
+            box-shadow: 0 8px 25px #07598520;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .floating-one {
+            top: 17%;
+            right: 7%;
+        }
+
+        .floating-two {
+            bottom: 15%;
+            left: 7%;
+        }
+
+        /* البحث الذكي */
+
+        .search-box {
+            display: flex;
+            gap: 9px;
+            max-width: 620px;
+            margin-top: 25px;
+            padding: 7px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            box-shadow: 0 5px 18px #0759850b;
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            padding: 10px;
+            background: transparent;
+        }
+
+        /* الأقسام العامة */
+
+        section {
+            padding: 38px 0;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .section-heading h2 {
+            color: var(--dark-blue);
+            font-size: clamp(23px, 3vw, 29px);
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .section-link {
+            color: var(--blue);
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        /* الحالات الطبية */
+
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .case-card {
+            display: flex;
+            flex-direction: column;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 22px;
+            box-shadow: 0 5px 18px #07598508;
+            transition: .25s;
+        }
+
+        .case-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px #07598518;
+            border-color: #a8d5eb;
+        }
+
+        .case-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            font-size: 30px;
+            border-radius: 15px;
+            margin-bottom: 13px;
+        }
+
+        .red-bg {
+            background: #fff0f2;
+        }
+
+        .blue-bg {
+            background: #eaf5ff;
+        }
+
+        .green-bg {
+            background: #e9f8f1;
+        }
+
+        .orange-bg {
+            background: #fff2df;
+        }
+
+        .purple-bg {
+            background: #f2eaff;
+        }
+
+        .case-card h3 {
+            color: var(--blue);
+            font-size: 19px;
+            margin-bottom: 6px;
+        }
+
+        .case-card p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .case-card .btn {
+            width: 100%;
+        }
+
+        #noResults {
+            display: none;
+            text-align: center;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 22px;
+            color: var(--muted);
+        }
+
+        /* إحصائيات */
+
+        .statistics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .stat-card {
+            text-align: center;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 23px 10px;
+        }
+
+        .stat-card strong {
+            display: block;
+            color: var(--blue);
+            font-size: 29px;
+            margin-bottom: 5px;
+        }
+
+        .stat-card span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* نصيحة اليوم */
+
+        .daily-tip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            padding: 20px;
+            background: var(--light-green);
+            border-right: 5px solid var(--green);
+            border-radius: 15px;
+        }
+
+        .daily-tip h3 {
+            color: var(--green);
+            font-size: 18px;
+        }
+
+        .daily-tip p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* روابط الصفحات */
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+        }
+
+        .service-card {
+            text-align: center;
+            background: white;
+            border: 1px solid var(--border);
+            padding: 22px 15px;
+            border-radius: 17px;
+            box-shadow: 0 5px 18px #07598508;
+            transition: .2s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: #91c9e6;
+        }
+
+        .service-icon {
+            font-size: 43px;
+            margin-bottom: 12px;
+        }
+
+        .service-card h3 {
+            color: var(--blue);
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 13px;
+        }
+
+        /* آراء المستخدمين */
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .testimonial {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 23px;
+        }
+
+        .stars {
+            color: #e6a31b;
+            margin-bottom: 10px;
+        }
+
+        .testimonial p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 13px;
+        }
+
+        .testimonial strong {
+            color: var(--blue);
+            font-size: 13px;
+        }
+
+        .testimonial-note {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 12px;
+        }
+
+        /* الدعوة للطوارئ */
+
+        .emergency-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 28px;
+            background: #fff0f2;
+            border: 1px solid #fecdd3;
+            border-radius: 19px;
+        }
+
+        .emergency-banner h2 {
+            color: #b91c1c;
+            font-size: 24px;
+        }
+
+        .emergency-banner p {
+            color: #8b4450;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* التذييل */
+
+        footer {
+            margin-top: 25px;
+            padding: 35px 0 18px;
+            background: var(--dark-blue);
+            color: white;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 25px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        footer p {
+            color: #cbdfea;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+
+        .footer-links a {
+            color: #d5eeff;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #ffffff25;
+            margin-top: 24px;
+            padding-top: 15px;
+        }
+
+        /* تصميم الهاتف */
+
+        @media (max-width: 900px) {
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                min-height: 260px;
+            }
+
+            .case-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .statistics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                min-height: 68px;
+            }
+
+            .menu-button {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 68px;
+                right: 4%;
+                left: 4%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 12px;
+                background: white;
+                border: 1px solid var(--border);
+                border-radius: 13px;
+                box-shadow: 0 8px 25px #07598520;
+            }
+
+            nav.open {
+                display: flex;
+            }
+
+            nav a {
+                padding: 11px;
+                border-bottom: 1px solid #edf2f7;
+            }
+
+            nav a:last-child {
+                border-bottom: 0;
+            }
+
+            .logo {
+                margin-left: auto;
+            }
+
+            .hero-image {
+                min-height: 230px;
+            }
+
+            .medical-heart {
+                width: 160px;
+                height: 160px;
+                font-size: 85px;
+            }
+
+            .search-box {
+                flex-wrap: wrap;
+            }
+
+            .search-box input {
+                flex-basis: 100%;
+            }
+
+            .search-box button {
+                width: 100%;
+            }
+
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .daily-tip,
+            .emergency-banner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .case-grid,
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .statistics {
+                gap: 9px;
+            }
+
+            .stat-card {
+                padding: 16px 7px;
+            }
+
+            .stat-card strong {
+                font-size: 23px;
+            }
+
+            .hero-content {
+                padding: 22px;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- رأس الصفحة -->
+
+    <header>
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">❤</span>
+                <span>
+                    معًا ننقذ الحياة
+                    <small>معرفة • تدريب • إنقاذ</small>
+                </span>
+            </a>
+
+            <button class="menu-button" id="menuButton"
+                    aria-label="فتح القائمة"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <nav id="mainNav">
+
+                <a href="index.html" class="active">
+                    الرئيسية
+                </a>
+
+                <a href="emergency.html">
+                    🚨 الطوارئ
+                </a>
+
+                <a href="courses.html">
+                    الدورات والشهادات
+                </a>
+
+                <a href="cases.html">
+                    دليل الحالات
+                </a>
+
+                <a href="centers.html">
+                    مراكز الطوارئ
+                </a>
+
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- الواجهة الترحيبية -->
+
+        <section class="container" id="home">
+
+            <div class="hero">
+
+                <div class="hero-content">
+
+                    <span class="eyebrow">
+                        ✦ منصتك للتوعية والإسعافات الأولية
+                    </span>
+
+                    <h1>
+                        معًا ننقذ الحياة<br>
+                        <span>المعرفة والاستعداد... ثم الإنقاذ</span>
+                    </h1>
+
+                    <p>
+                        تعلّم أساسيات الإسعافات الأولية، وتعرّف على الحالات الطبية
+                        الشائعة، واكتشف كيفية التصرف الصحيح عند حدوث الطوارئ.
+                        فالمعرفة البسيطة قد تصنع فرقًا كبيرًا.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="courses.html" class="btn">
+                            🎓 ابدأ التعلّم
+                        </a>
+
+                        <a href="emergency.html" class="btn btn-red">
+                            🚨 حالة طوارئ الآن
+                        </a>
+
+                    </div>
+
+                    <!-- البحث -->
+
+                    <form class="search-box" id="searchForm">
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="ابحث عن حالة مثل الحروق أو النزيف أو الاختناق..."
+                            aria-label="ابحث عن حالة طبية"
+                        >
+
+                        <button type="submit" class="btn">
+                            🔍 بحث
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="hero-image">
+
+                    <div class="floating-card floating-one">
+                        🛡️ إرشادات توعوية
+                    </div>
+
+                    <div class="medical-heart">
+                        ❤️
+                    </div>
+
+                    <div class="floating-card floating-two">
+                        🩺 تعلّم • ساعد • أنقذ
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- الوصول السريع للحالات -->
+
+        <section class="container" id="quickCases">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>⚡ الوصول السريع</h2>
+                    <p>اختر الحالة الطبية التي تريد معرفة المزيد عنها.</p>
+                </div>
+
+                <a href="cases.html" class="section-link">
+                    جميع الحالات ←
+                </a>
+
+            </div>
+
+            <div class="case-grid" id="caseGrid">
+
+                <article class="case-card" data-keywords="كسور كسر العظام">
+
+                    <div class="case-icon red-bg">🦴</div>
+
+                    <h3>الكسور</h3>
+
+                    <p>
+                        تعرّف على علامات الكسور وكيفية حماية الجزء المصاب.
+                    </p>
+
+                    <a href="cases.html" class="btn btn-light">
+                        معرفة المزيد ←
+                    </a>
+
+                </article>
+
+
+                <article class="case-card" data-keywords="نزيف جرح دم">
+
+                    <div class="case-icon blue-bg">🩸</div>
+
+                    <h3>النزيف</h3>
+
+                    <p>
+                        تعلّم المبادئ الأولية للتعامل مع النزيف والجروح.
+                    </p>
+
+                    <a href="cases.html" class="btn btn-light">
+                        معرفة المزيد ←
+                    </a>
+
+                </article>
+
+
+                <article class="case-card" data-keywords="إغماء فقدان الوعي">
+
+                    <div class="case-icon green-bg">🧑‍⚕️</div>
+
+                    <h3>الإغماء</h3>
+
+                    <p>
+                        تعرف على كيفية التصرف عند فقدان شخص للوعي.
+                    </p>
+
+                    <a href="cases.html" class="btn btn-light">
+                        معرفة المزيد ←
+                    </a>
+
+                </article>
+
+
+                <article class="case-card" data-keywords="حروق حرق">
+
+                    <div class="case-icon orange-bg">🔥</div>
+
+                    <h3>الحروق</h3>
+
+                    <p>
+                        تعرّف على الإسعافات الأولية للحروق والأخطاء التي يجب تجنبها.
+                    </p>
+
+                    <a href="cases.html" class="btn btn-light">
+                        معرفة المزيد ←
+                    </a>
+
+                </article>
+
+
+                <article class="case-card" data-keywords="اختناق التنفس شرقة">
+
+                    <div class="case-icon green-bg">🫁</div>
+
+                    <h3>الاختناق</h3>
+
+                    <p>
+                        تعرّف على علامات الاختناق وأهمية التدخل السريع.
+                    </p>
+
+                    <a href="cases.html" class="btn btn-light">
+                        معرفة المزيد ←
+                    </a>
+
+                </article>
+
+
+                <article class="case-card" data-keywords="جلطة قلبية نوبة قلبية ألم الصدر">
+
+                    <div class="case-icon red-bg">❤</div>
+
+                    <h3>النوبة القلبية</h3>
+
+                    <p>
+                        تعرف على أعراض النوبة القلبية ومتى يجب طلب الطوارئ.
+                    </p>
+
+                    <a href="cases.html" class="btn btn-light">
+                        معرفة المزيد ←
+                    </a>
+
+                </article>
+
+            </div>
+
+            <div id="noResults">
+                <h3>🔎 لم يتم العثور على نتائج</h3>
+                <p>جرّب البحث باستخدام كلمة أخرى.</p>
+                <a href="cases.html" class="btn" style="margin-top:12px">
+                    الانتقال إلى دليل الحالات
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- إحصائيات الموقع -->
+
+        <section class="container" id="statistics">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>📊 المعرفة تصنع الفرق</h2>
+                    <p>مساحة لعرض إحصائيات الموقع وإنجازاته.</p>
+                </div>
+
+            </div>
+
+            <div class="statistics">
+
+                <div class="stat-card">
+                    <strong>+1,200</strong>
+                    <span>درس تعليمي</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong>+3,500</strong>
+                    <span>نصيحة توعوية</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong>+250,000</strong>
+                    <span>زيارة للمنصة</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong>3</strong>
+                    <span>مسارات تعليمية</span>
+                </div>
+
+            </div>
+
+            <!-- نصائح يومية -->
+
+            <div class="daily-tip">
+
+                <div>
+                    <h3>💡 نصيحة اليوم</h3>
+
+                    <p id="dailyTip">
+                        تأكد من سلامة المكان قبل الاقتراب لمساعدة أي مصاب.
+                    </p>
+                </div>
+
+                <button class="btn btn-green" id="nextTip" type="button">
+                    نصيحة أخرى ↻
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- الأقسام الرئيسية للموقع -->
+
+        <section class="container" id="services">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>🌟 استكشف أقسام الموقع</h2>
+                    <p>كل ما تحتاجه لتعلّم الإسعافات الأولية والاستعداد للطوارئ.</p>
+                </div>
+
+            </div>
+
+            <div class="services-grid">
+
+                <a href="emergency.html" class="service-card">
+
+                    <div class="service-icon">🚨</div>
+
+                    <h3>وضع الطوارئ</h3>
+
+                    <p>
+                        توجيهات فورية ومؤقت ذكي ومساعد صوتي.
+                    </p>
+
+                    <span class="btn btn-red">دخول القسم ←</span>
+
+                </a>
+
+
+                <a href="courses.html" class="service-card">
+
+                    <div class="service-icon">🎓</div>
+
+                    <h3>الدورات والشهادات</h3>
+
+                    <p>
+                        تعلّم الدروس واجتز الاختبارات وتابع تقدمك.
+                    </p>
+
+                    <span class="btn">دخول القسم ←</span>
+
+                </a>
+
+
+                <a href="cases.html" class="service-card">
+
+                    <div class="service-icon">📚</div>
+
+                    <h3>دليل الحالات الطبية</h3>
+
+                    <p>
+                        أعراض الحالات وخطوات الإسعاف والتحذيرات.
+                    </p>
+
+                    <span class="btn">دخول القسم ←</span>
+
+                </a>
+
+
+                <a href="centers.html" class="service-card">
+
+                    <div class="service-icon">🗺️</div>
+
+                    <h3>مراكز الطوارئ</h3>
+
+                    <p>
+                        البحث عن المستشفيات والصيدليات والمراكز القريبة.
+                    </p>
+
+                    <span class="btn btn-green">دخول القسم ←</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- الدورات -->
+
+        <section class="container" id="coursesPreview">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>🎓 مسارات التعلم</h2>
+                    <p>اختر المجال المناسب وابدأ رحلتك التعليمية.</p>
+                </div>
+
+                <a href="courses.html" class="section-link">
+                    جميع الدورات ←
+                </a>
+
+            </div>
+
+            <div class="case-grid">
+
+                <article class="case-card">
+
+                    <div class="case-icon blue-bg">👶</div>
+
+                    <h3>إسعافات الأطفال</h3>
+
+                    <p>
+                        مبادئ التعامل مع الحالات الطارئة لدى الأطفال والرضع.
+                    </p>
+
+                    <a href="courses.html" class="btn">
+                        اكتشف الدورة ←
+                    </a>
+
+                </article>
+
+
+                <article class="case-card">
+
+                    <div class="case-icon green-bg">🚑</div>
+
+                    <h3>إسعافات الحوادث</h3>
+
+                    <p>
+                        تعلم تأمين موقع الحادث والتعامل الأولي مع الإصابات.
+                    </p>
+
+                    <a href="courses.html" class="btn">
+                        اكتشف الدورة ←
+                    </a>
+
+                </article>
+
+
+                <article class="case-card">
+
+                    <div class="case-icon orange-bg">🏠</div>
+
+                    <h3>الإسعافات المنزلية</h3>
+
+                    <p>
+                        الاستعداد للتعامل مع الطوارئ المنزلية الشائعة.
+                    </p>
+
+                    <a href="courses.html" class="btn">
+                        اكتشف الدورة ←
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- آراء المستخدمين -->
+
+        <section class="container" id="testimonials">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>⭐ آراء المتعلمين</h2>
+                    <p>تُضاف هنا تجارب وآراء حقيقية بعد الحصول على موافقة أصحابها.</p>
+                </div>
+
+            </div>
+
+            <div class="testimonial-grid">
+
+                <article class="testimonial">
+
+                    <div class="stars">★★★★★</div>
+
+                    <p>
+                        "ساعدني تنظيم المعلومات إلى خطوات واضحة على فهم
+                        أساسيات الاستعداد للطوارئ."
+                    </p>
+
+                    <strong>مثال تصميمي — متعلّم</strong>
+
+                </article>
+
+
+                <article class="testimonial">
+
+                    <div class="stars">★★★★★</div>
+
+                    <p>
+                        "أعجبني سهولة الوصول إلى الحالات الطبية والدورات
+                        التعليمية من صفحة واحدة."
+                    </p>
+
+                    <strong>مثال تصميمي — زائر المنصة</strong>
+
+                </article>
+
+            </div>
+
+            <p style="font-size:11px;color:var(--muted);margin-top:12px">
+                ملاحظة: النصوص أعلاه أمثلة للتصميم وليست شهادات مستخدمين حقيقية.
+            </p>
+
+        </section>
+
+
+        <!-- دعوة الطوارئ -->
+
+        <section class="container" id="emergency">
+
+            <div class="emergency-banner">
+
+                <div>
+                    <h2>🚨 هل تواجه حالة طوارئ الآن؟</h2>
+
+                    <p>
+                        انتقل إلى وضع الطوارئ للحصول على إرشادات أولية.
+                        لا تؤخر الاتصال بخدمات الطوارئ المحلية.
+                    </p>
+                </div>
+
+                <a href="emergency.html" class="btn btn-red">
+                    الانتقال إلى وضع الطوارئ ←
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- تذييل الصفحة -->
+
+    <footer id="contact">
+
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div>
+                    <h2>❤️ معًا ننقذ الحياة</h2>
+                    <p>معرفة • تدريب • إنقاذ</p>
+                    <p>تعلم اليوم لتكون مستعدًا غدًا.</p>
+                </div>
+
+                <div class="footer-links">
+
+                    <a href="index.html">الرئيسية</a>
+
+                    <a href="emergency.html">وضع الطوارئ</a>
+
+                    <a href="courses.html">الدورات</a>
+
+                    <a href="cases.html">دليل الحالات</a>
+
+                    <a href="centers.html">مراكز الطوارئ</a>
+
+                </div>
+
+            </div>
+
+            <div class="copyright">
+
+                <p>
+                    محتوى توعوي لا يغني عن التدريب العملي المعتمد
+                    أو التقييم الطبي المختص.
+                </p>
+
+                <p>
+                    © <span id="year"></span> معًا ننقذ الحياة — جميع الحقوق محفوظة
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        /* قائمة الهاتف */
+
+        const menuButton = document.getElementById("menuButton");
+        const mainNav = document.getElementById("mainNav");
+
+        menuButton.addEventListener("click", function() {
+
+            const opened = mainNav.classList.toggle("open");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(opened)
+            );
+
+            menuButton.textContent = opened ? "✕" : "☰";
+
+        });
+
+        mainNav.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", function() {
+
+                mainNav.classList.remove("open");
+
+                menuButton.setAttribute("aria-expanded", "false");
+
+                menuButton.textContent = "☰";
+
+            });
+
+        });
+
+
+        /* البحث في الحالات الشائعة */
+
+        const searchForm = document.getElementById("searchForm");
+        const searchInput = document.getElementById("searchInput");
+
+        const caseCards = document.querySelectorAll(".case-card[data-keywords]");
+
+        const noResults = document.getElementById("noResults");
+
+        searchForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const query = searchInput.value.trim().toLowerCase();
+
+            if (!query) {
+                window.location.href = "cases.html";
+                return;
+            }
+
+            let found = 0;
+
+            caseCards.forEach(card => {
+
+                const text = (
+                    card.innerText + " " + card.dataset.keywords
+                ).toLowerCase();
+
+                const matches = text.includes(query);
+
+                card.style.display = matches ? "flex" : "none";
+
+                if (matches) {
+                    found++;
+                }
+
+            });
+
+            noResults.style.display = found ? "none" : "block";
+
+            document.getElementById("quickCases").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        });
+
+
+        /* إعادة عرض الحالات */
+
+        searchInput.addEventListener("input", function() {
+
+            if (searchInput.value.trim() === "") {
+
+                caseCards.forEach(card => {
+                    card.style.display = "flex";
+                });
+
+                noResults.style.display = "none";
+
+            }
+
+        });
+
+
+        /* النصائح اليومية */
+
+        const tips = [
+
+            "تأكد من سلامة المكان قبل الاقتراب لمساعدة المصاب.",
+
+            "احتفظ بأرقام الطوارئ المحلية في مكان يسهل الوصول إليه.",
+
+            "لا تعطِ شخصًا فاقد الوعي الطعام أو الشراب.",
+
+            "اطلب المساعدة الطبية فورًا عند وجود أعراض خطيرة.",
+
+            "تعرف مسبقًا على مكان حقيبة الإسعافات الأولية في منزلك.",
+
+            "لا تحرك المصاب عند الاشتباه بإصابة في الرقبة أو العمود الفقري، إلا لتجنب خطر مباشر."
+        ];
+
+        let tipIndex = 0;
+
+        document.getElementById("nextTip").addEventListener("click", function() {
+
+            tipIndex = (tipIndex + 1) % tips.length;
+
+            document.getElementById("dailyTip").textContent = tips[tipIndex];
+
+        });
+
+
+        /* السنة الحالية */
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+</html>
